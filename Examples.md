@@ -8,35 +8,37 @@ Canvas supports several commands to stroke simple shapes (line, bezier line, arc
 ```c++
 kPen pen(kColor(0, 162, 232), 5);
 
-canvas.Line(kPoint(10, 100), kPoint(50, 140), &pen);
-canvas.Bezier(kPoint(60, 100), kPoint(90, 100), kPoint(100, 110), kPoint(100, 140), &pen);
-canvas.Arc(kRect(110, 100, 150, 140), 0, 270, &pen);
+canvas.Line(kPoint(10, 10), kPoint(50, 50), &pen);
+canvas.Bezier(kPoint(60, 10), kPoint(90, 10), kPoint(100, 20), kPoint(100, 50), &pen);
+canvas.Arc(kRect(110, 10, 150, 50), 0, 270, &pen);
 
 const kPoint linepoints[] = {
-    kPoint(180, 100),
-    kPoint(200, 120),
-    kPoint(180, 140),
-    kPoint(160, 120)
+    kPoint(180, 10),
+    kPoint(200, 30),
+    kPoint(180, 50),
+    kPoint(160, 30)
 };
 canvas.PolyLine(linepoints, 4, &pen);
 
 const kPoint linepointsbezier[] = {
-    kPoint(230, 100),
+    kPoint(230, 10),
 
-    kPoint(232, 110),
-    kPoint(240, 118),
-    kPoint(250, 120),
+    kPoint(232, 20),
+    kPoint(240, 28),
+    kPoint(250, 30),
 
-    kPoint(240, 122),
-    kPoint(232, 130),
-    kPoint(230, 140),
+    kPoint(240, 32),
+    kPoint(232, 40),
+    kPoint(230, 50),
 
-    kPoint(228, 130),
-    kPoint(220, 120),
-    kPoint(210, 120)
+    kPoint(228, 40),
+    kPoint(220, 30),
+    kPoint(210, 30)
 };
 canvas.PolyBezier(linepointsbezier, 10, &pen);
 ```
+Result:  
+![Basic shapes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/basicshapes.png)
 
 ## 2. Baisc filled shapes
 
@@ -45,56 +47,70 @@ Canvas supports several commands to fill and/or stroke simple solid shapes (rect
 kPen pen(kColor(255, 127, 39), 4);
 kBrush brush(kColor(255, 201, 14));
 
-canvas.Rectangle(kRect(10, 30, 50, 70), &pen, &brush);
-canvas.RoundedRectangle(kRect(60, 30, 100, 70), kSize(5, 5), &pen, &brush);
-canvas.Ellipse(kRect(110, 30, 150, 70), &pen, &brush);
+canvas.Rectangle(kRect(10, 10, 50, 50), &pen, &brush);
+canvas.RoundedRectangle(kRect(60, 10, 100, 50), kSize(5, 5), &pen, &brush);
+canvas.Ellipse(kRect(110, 10, 150, 50), &pen, &brush);
 
 const kPoint points[] = {
-    kPoint(180, 30),
-    kPoint(200, 50),
-    kPoint(180, 70),
-    kPoint(160, 50)
+    kPoint(180, 10),
+    kPoint(200, 30),
+    kPoint(180, 50),
+    kPoint(160, 30)
 };
 canvas.Polygon(points, 4, &pen, &brush);
 
 const kPoint pointsbezier[] = {
-    kPoint(230, 30),
+    kPoint(230, 10),
 
+    kPoint(232, 20),
+    kPoint(240, 28),
+    kPoint(250, 30),
+
+    kPoint(240, 32),
     kPoint(232, 40),
-    kPoint(240, 48),
-    kPoint(250, 50),
+    kPoint(230, 50),
 
-    kPoint(240, 52),
-    kPoint(232, 60),
-    kPoint(230, 70),
+    kPoint(228, 40),
+    kPoint(220, 32),
+    kPoint(210, 30),
 
-    kPoint(228, 60),
-    kPoint(220, 52),
-    kPoint(210, 50),
-
-    kPoint(220, 48),
-    kPoint(228, 40)
+    kPoint(220, 28),
+    kPoint(228, 20)
 };
 canvas.PolygonBezier(pointsbezier, 12, &pen, &brush);
 ```
+Result:  
+![Basic filled shapes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/basicfilledshapes.png)
 
 ## 3. Gradients and gradient brushes
 
 ```c++
+kFont font("Tahoma", 12);
+kBrush black(kColor::Black);
+
+
+canvas.Text(kPoint(), "Linear gradient", -1, &font, &black);
+
 kGradient gradient0(kColor(255, 177, 125), kColor(237, 28, 36));
 kGradient gradient1(kColor(130, 218, 255), kColor(63, 72, 204));
 
-kBrush linear0(kPoint(position.x, position.y + 25), kPoint(position.x + 90, position.y + 115), gradient0);
-canvas.Rectangle(kRect(position.x, position.y + 25, position.x + 90, position.y + 115), nullptr, &linear0);
+kBrush linear0(kPoint(0, 25), kPoint(90, 115), gradient0);
+canvas.Rectangle(kRect(0, 25, 90, 115), nullptr, &linear0);
 
-kBrush linear1(kPoint(position.x + 190, position.y + 25), kPoint(position.x + 100, position.y + 115), gradient1);
-canvas.Rectangle(kRect(position.x + 100, position.y + 25, position.x + 190, position.y + 115), nullptr, &linear1);
+kBrush linear1(kPoint(190, 25), kPoint(100, 115), gradient1);
+canvas.Rectangle(kRect(100, 25, 190, 115), nullptr, &linear1);
 
-kBrush radial0(kPoint(position.x + 45, position.y + 190), kPoint(0, 0), kSize(40, 40), gradient0);
-canvas.Rectangle(kRect(position.x, position.y + 145, position.x + 90, position.y + 235), nullptr, &radial0);
 
-kBrush radial1(kPoint(position.x + 145, position.y + 190), kPoint(20, 20), kSize(40, 40), gradient1);
-canvas.Rectangle(kRect(position.x + 100, position.y + 145, position.x + 190, position.y + 235), nullptr, &radial1);
+canvas.Text(kPoint(200, 0), "Radial gradient", -1, &font, &black);
+
+kBrush radial0(kPoint(245, 70), kPoint(0, 0), kSize(40, 40), gradient0);
+canvas.Rectangle(kRect(200, 25, 290, 115), nullptr, &radial0);
+
+kBrush radial1(kPoint(345, 70), kPoint(20, 20), kSize(40, 40), gradient1);
+canvas.Rectangle(kRect(300, 25, 390, 115), nullptr, &radial1);
+
+
+canvas.Text(kPoint(400, 0), "Linear gradient 12 colors", -1, &font, &black);
 
 const kGradientStop stops[] = {
     kGradientStop(kColor(255, 0, 0), 0.08f),
@@ -111,6 +127,8 @@ const kGradientStop stops[] = {
     kGradientStop(kColor(255, 0, 128), 1)
 };
 kGradient gradient2(stops, 12);
-kBrush linear2(kPoint(position.x, position.y + 265), kPoint(position.x + 190, position.y + 265), gradient2);
-canvas.Rectangle(kRect(position.x, position.y + 265, position.x + 190, position.y + 305), nullptr, &linear2);
+kBrush linear2(kPoint(400, 25), kPoint(590, 25), gradient2);
+canvas.Rectangle(kRect(400, 25, 590, 65), nullptr, &linear2);
 ```
+Result:  
+![Gradients and gradient brushes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/gradients.png)
