@@ -1,4 +1,4 @@
-# Usage examples
+﻿# Usage examples
 
 Here are presented code snippets for different canvas API features. To use this code in your project just include canvas header `kcanvas/canvas.h` and instantiate `canvas` object. E.g. you can use `kContextCanvas` class to paint on your device context (such as `HDC` on Windows or `CGContextRef` on MacOS X).
 ```c++
@@ -48,7 +48,10 @@ const kPoint linepointsbezier[] = {
 canvas.PolyBezier(linepointsbezier, 10, &pen);
 ```
 Result:  
-![Basic shapes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/basicshapes.png)
+![Basic shapes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/basicshapes.png)   
+**Reference**
+* [[kPen|Reference#kpen]]
+* [[kCanvas|Reference#kcanvas]]
 
 ## 2. Basic filled shapes
 
@@ -90,7 +93,11 @@ const kPoint pointsbezier[] = {
 canvas.PolygonBezier(pointsbezier, 12, &pen, &brush);
 ```
 Result:  
-![Basic filled shapes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/basicfilledshapes.png)
+![Basic filled shapes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/basicfilledshapes.png)   
+**Reference**
+* [[kPen|Reference#kpen]]
+* [[kBrush|Reference#kbrush]]
+* [[kCanvas|Reference#kcanvas]]
 
 ## 3. Paths
 When simple shapes aren't enough path object can be used to construct any shape. Paths represented by `kPath` objects. This example shows how to use path object to construct complex shape and then paint it on canvas. Path object only defines shape and doesn't define any other properties (such as stroke or fill properties).
@@ -149,7 +156,12 @@ kBrush brush(kPoint(0, 0), kPoint(330, 190), gradient);
 canvas.DrawPath(&path, &pen, &brush);
 ```
 Result:  
-![Paths](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/path.png)
+![Paths](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/path.png)   
+**Reference**
+* [[kPath|Reference#kpath]]
+* [[kPen|Reference#kpen]]
+* [[kBrush|Reference#kbrush]]
+* [[kCanvas|Reference#kcanvas]]
 
 ## 4. Gradients and gradient brushes
 Previous examples use solid color brush to fill shapes. This example shows how to use different gradient brushes. Special `kGradient` object defines properties of gradient – set of colors at certain positions within 0 to 1 range. Two types of brushes can be created using `kGradient` object. First one is linear gradient brush. Second one is radial gradient brush.
@@ -200,4 +212,10 @@ kBrush linear2(kPoint(400, 25), kPoint(590, 25), gradient2);
 canvas.Rectangle(kRect(400, 25, 590, 65), nullptr, &linear2);
 ```
 Result:  
-![Gradients and gradient brushes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/gradients.png)
+![Gradients and gradient brushes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/gradients.png)   
+**Reference**
+* [[kGradient|Reference#kgradient]]
+* [[kPen|Reference#kpen]]
+* [[kBrush|Reference#kbrush]]
+* [[kFont|Reference#kfont]]
+* [[kCanvas|Reference#kcanvas]]
