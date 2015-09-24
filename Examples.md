@@ -1,15 +1,24 @@
 # Usage examples
 
-Here are presented code snippets for different canvas API features.
+Here are presented code snippets for different canvas API features. To use this code in your project just include canvas header `kcanvas/canvas.h` and instantiate `canvas` object. E.g. you can use `kContextCanvas` class to paint on your device context (such as `HDC` on Windows or `CGContextRef` on MacOS X).
+```c++
+// DeviceContext is platform dependent context descriptor, such as HDC, CGContextRef
+kContextCanvas canvas(DeviceContext);
+// canvas object is ready to be used here
+```
 
 ## 1. Baisc shapes
 
-Canvas supports several commands to stroke simple shapes (line, bezier line, arc, poly line, bezier poly line). Following code snippet demonstrates how to paint basic shapes:
+Canvas supports several commands to stroke simple shapes (line, bezier line, arc, poly line, bezier poly line). To paint a shape you need a `kPen` object which defines stroke properties. Following code snippet demonstrates how to paint basic shapes:
 ```c++
 kPen pen(kColor(0, 162, 232), 5);
 
 canvas.Line(kPoint(10, 10), kPoint(50, 50), &pen);
-canvas.Bezier(kPoint(60, 10), kPoint(90, 10), kPoint(100, 20), kPoint(100, 50), &pen);
+canvas.Bezier(
+    kPoint(60, 10), kPoint(90, 10),
+    kPoint(100, 20), kPoint(100, 50),
+    &pen
+);
 canvas.Arc(kRect(110, 10, 150, 50), 0, 270, &pen);
 
 const kPoint linepoints[] = {
@@ -42,7 +51,7 @@ Result:
 
 ## 2. Baisc filled shapes
 
-Canvas supports several commands to fill and/or stroke simple solid shapes (rectangle, rounded rectangle, ellipse, polygon, bezier polygon). Following code snippet demonstrates how to paint basic filled shapes:
+Canvas supports several commands to fill and/or stroke simple solid shapes (rectangle, rounded rectangle, ellipse, polygon, bezier polygon). The major difference from previous set of commands is that filled shapes are always closed contours. To stroke shape you need to pass `kPen` object. To fill shape you need to pass `kBrush` object. Both parameters are optional, if both are `nullptr` nothing will be painted. Following code snippet demonstrates how to paint basic filled shapes:
 ```c++
 kPen pen(kColor(255, 127, 39), 4);
 kBrush brush(kColor(255, 201, 14));
@@ -83,7 +92,7 @@ Result:
 ![Basic filled shapes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/basicfilledshapes.png)
 
 ## 3. Gradients and gradient brushes
-
+Previous examples use solid color brush to fill shapes. This example shows how to use different gradient brushes. Special `kGradient` object defines properties of gradient – set of colors at certain positions within 0 to 1 range. Two types of brushes can be created using `kGradient` object. First one is linear gradient brush. Second one is radial gradient brush.
 ```c++
 kFont font("Tahoma", 12);
 kBrush black(kColor::Black);
