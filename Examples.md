@@ -2,12 +2,13 @@
 
 Here are presented code snippets for different canvas API features. To use this code in your project just include canvas header `kcanvas/canvas.h` and instantiate `canvas` object. E.g. you can use `kContextCanvas` class to paint on your device context (such as `HDC` on Windows or `CGContextRef` on MacOS X).
 ```c++
-// DeviceContext is platform dependent context descriptor, such as HDC, CGContextRef
+// DeviceContext is platform dependent context descriptor,
+// such as HDC or CGContextRef
 kContextCanvas canvas(DeviceContext);
 // canvas object is ready to be used here
 ```
 
-## 1. Baisc shapes
+## 1. Basic shapes
 
 Canvas supports several commands to stroke simple shapes (line, bezier line, arc, poly line, bezier poly line). To paint a shape you need a `kPen` object which defines stroke properties. Following code snippet demonstrates how to paint basic shapes:
 ```c++
@@ -49,7 +50,7 @@ canvas.PolyBezier(linepointsbezier, 10, &pen);
 Result:  
 ![Basic shapes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/basicshapes.png)
 
-## 2. Baisc filled shapes
+## 2. Basic filled shapes
 
 Canvas supports several commands to fill and/or stroke simple solid shapes (rectangle, rounded rectangle, ellipse, polygon, bezier polygon). The major difference from previous set of commands is that filled shapes are always closed contours. To stroke shape you need to pass `kPen` object. To fill shape you need to pass `kBrush` object. Both parameters are optional, if both are `nullptr` nothing will be painted. Following code snippet demonstrates how to paint basic filled shapes:
 ```c++
@@ -91,7 +92,15 @@ canvas.PolygonBezier(pointsbezier, 12, &pen, &brush);
 Result:  
 ![Basic filled shapes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/basicfilledshapes.png)
 
-## 3. Gradients and gradient brushes
+## 3. Paths
+When simple shapes aren't enough path object can be used to construct any shape. Paths represented by `kPath` objects. This example shows how to use path object to construct complex shape and then paint it on canvas. Path object only defines shape and doesn't define any other properties (such as stroke or fill properties).
+```c++
+
+```
+Result:  
+![Paths](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/path.png)
+
+## 4. Gradients and gradient brushes
 Previous examples use solid color brush to fill shapes. This example shows how to use different gradient brushes. Special `kGradient` object defines properties of gradient – set of colors at certain positions within 0 to 1 range. Two types of brushes can be created using `kGradient` object. First one is linear gradient brush. Second one is radial gradient brush.
 ```c++
 kFont font("Tahoma", 12);
