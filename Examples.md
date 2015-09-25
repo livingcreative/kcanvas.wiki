@@ -7,6 +7,10 @@ Here are presented code snippets for different canvas API features. To use this 
 kContextCanvas canvas(DeviceContext);
 // canvas object is ready to be used here
 ```
+1. [[Basic shapes|examples#1-basic-shapes]]
+1. [[Basic filled shapes|examples#2-basic-filled-shapes]]
+1. [[Paths|examples#3-paths]]
+1. [[Gradients and gradient brushes|examples#4-gradients-and-gradient-brushes]]
 
 ## 1. Basic shapes
 
