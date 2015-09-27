@@ -1,10 +1,29 @@
-Full reference for canvas API types and classes.
+Full reference for canvas API types and classes.   
 [[Basic data types|reference#basic-data-types]]
-[[Basic data types|reference#basic-data-types]]
+* [[Primitive types|reference#primitive-types]]
+* [[Enums and flags|reference#enums-and-flags]]
+* [[Structures|reference#structures]]   
+
+[[Public API classes|reference#public-api-classes]]
+* [[kStroke|reference#kstroke]]
+* [[kGradient|reference#kgradient]]
+* [[kPen|reference#kpen]]
+* [[kBrush|reference#kbrush]]
+* [[kFont|reference#kfont]]
+* [[kPath|reference#kpath]]
+* [[kBitmap|reference#kbitmap]]
+* [[kTextService|reference#ktextservice]]
+* [[kCanvas|reference#kcanvas]]
+* [[kBitmapCanvas|reference#kbitmapcanvas]]
+* [[kContextCanvas|reference#kcontextcanvas]]
+
+All canvas API declarations are wrapped into `k_canvas` namespace.
 
 # Basic data types
 
 ## Primitive types
+
+These types defines most basic types with which API operates. By default most of the types are derivatives from `c_util` and `c_geometry` types.
 ```c++
 typedef float kScalar;
 typedef c_util::pointT<kScalar> kPoint;
@@ -13,6 +32,11 @@ typedef c_util::rectT<kScalar> kRect;
 typedef c_util::rectT<int> kRectInt;
 typedef c_geometry::mat3x2<kScalar> kTransform;
 ```
+**`kScalar`** defines basic type for storing units. By default it maps to 32-bit IEEE float.   
+**`kSize`** defines structure for describing dimensions (`width` and `height`). By default it's derived from `c_util::sizeT` type template.   
+**`kRect`** defines structure for describing rectangular area (`left`, `top`, `right` and `bottom`). By default it's derived from `c_util::rectT` type template.   
+**`kRectInt`** defines structure for describing rectangular area with integer coordinates. Typicaly it's used for describing part of image data.   
+**`kTransform`** represents generic 2D transformation as 3x2 matrix (3 rows by 2 columns). By default it's derived from `c_geometry::mat3x2` type template.   
 
 ## Enums and flags
 ```c++
