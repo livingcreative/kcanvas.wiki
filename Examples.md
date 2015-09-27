@@ -10,7 +10,8 @@ kContextCanvas canvas(DeviceContext);
 1. [[Basic shapes|examples#1-basic-shapes]]
 1. [[Basic filled shapes|examples#2-basic-filled-shapes]]
 1. [[Paths|examples#3-paths]]
-1. [[Gradients and gradient brushes|examples#4-gradients-and-gradient-brushes]]
+1. [[Bitmaps|examples#4-bitmaps]]
+1. [[Gradients and gradient brushes|examples#5-gradients-and-gradient-brushes]]
 
 ## 1. Basic shapes
 
@@ -167,7 +168,55 @@ Result:
 * [[kBrush|Reference#kbrush]]
 * [[kCanvas|Reference#kcanvas]]
 
-## 4. Gradients and gradient brushes
+## 4. Bitmaps
+Bitmaps store arbitrary two-dimensional image data. To create empty bitmap pass width, height and pixel format to `kBitmap` object constructor. Bitmap is initialized with all components set to 0 (fully transparent). Whole or part of bitmap data can be initialized with `Update` function.
+> Canvas API doesn't handle loading image data from files. Any suitable library or API could be used to load image data from files.
+
+```c++
+kBitmap bitmap(width, height, kBitmapFormat::Color32BitAlphaPremultiplied);
+// load image data here with your preffered way into memory pointed to by
+// "data" pointer and pass amount of bytes per row in "pitch" variable
+bitmap.Update(nullptr, format, pitch, data);
+```
+Whole or any part of bitmap can be painted to canvas. Bitmap can be scaled or modulated by additional opacity value.
+```c++
+// paint whole bitmap at (10, 10) with 0.75 opacity
+canvas.DrawBitmap(&bitmap, kPoint(10, 10), 0.75f);
+// paint part of the bitmap
+canvas.DrawBitmap(&bitmap, kPoint(50, 40), kPoint(40, 30), kSize(80));
+// paint scaled part of the bitmap
+canvas.DrawBitmap(&bitmap, kPoint(270, 10), kSize(256), kPoint(40, 30), kSize(80));
+```
+Result:  
+![Bitmaps](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/bitmaps.png)   
+Bitmap can be used to store only opacity data (alpha value) without color information. This type of bitmap can be used as a mask to mask out unwanted areas of painting. To create mask bitmap just use `kBitmapFormat::Mask8Bit` bitmap format.
+Mask bitmap can be used to fill canvas with `kBrush` object. Parts outside the mask bitmap won't be painted.
+```c++
+kBitmap mask(width, height, kBitmapFormat::Mask8Bit);
+// load image data here with your preffered way into memory pointed to by
+// "data" pointer and pass amount of bytes per row in "pitch" variable
+mask.Update(nullptr, format, pitch, data);
+
+kGradient gradient0(kColor(255, 177, 125), kColor(237, 28, 36));
+kGradient gradient1(kColor(130, 218, 255), kColor(63, 72, 204));
+kBrush fill0(kPoint(10, 10), kPoint(230, 410), gradient0);
+kBrush fill1(kPoint(10, 10), kPoint(230, 245), gradient1);
+
+for (int n = 0; n < 5; ++n) {
+    canvas.DrawMask(
+        &mask, n & 1 ? &fill0 : &fill1,
+        kPoint(kScalar(n * 30) + 10, 10), kSize(kScalar(n * 10) + 50),
+        kPoint(), mask.size()
+    );
+}
+```
+Result:  
+![Filling mask with brush](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/maskfill.png)   
+**Reference**
+* [[kBitmap|Reference#kbitmap]]
+* [[kCanvas|Reference#kcanvas]]
+
+## 5. Gradients and gradient brushes
 Previous examples use solid color brush to fill shapes. This example shows how to use different gradient brushes. Special `kGradient` object defines properties of gradient – set of colors at certain positions within 0 to 1 range. Two types of brushes can be created using `kGradient` object. First one is linear gradient brush. Second one is radial gradient brush.
 ```c++
 kFont font("Tahoma", 12);
