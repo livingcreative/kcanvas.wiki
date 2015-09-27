@@ -185,7 +185,11 @@ canvas.DrawBitmap(&bitmap, kPoint(10, 10), 0.75f);
 // paint part of the bitmap
 canvas.DrawBitmap(&bitmap, kPoint(50, 40), kPoint(40, 30), kSize(80));
 // paint scaled part of the bitmap
-canvas.DrawBitmap(&bitmap, kPoint(270, 10), kSize(256), kPoint(40, 30), kSize(80));
+canvas.DrawBitmap(
+    &bitmap,
+    kPoint(270, 10), kSize(256),
+    kPoint(40, 30), kSize(80)
+);
 ```
 Result:  
 ![Bitmaps](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/bitmaps.png)   
