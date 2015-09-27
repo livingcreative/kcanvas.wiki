@@ -39,6 +39,8 @@ typedef c_geometry::mat3x2<kScalar> kTransform;
 **`kTransform`** represents generic 2D transformation as 3x2 matrix (3 rows by 2 columns). By default it's derived from `c_geometry::mat3x2` type template.   
 
 ## Enums and flags
+
+### kExtendType
 ```c++
 enum class kExtendType
 {
@@ -46,6 +48,11 @@ enum class kExtendType
     Wrap  = 1
 };
 ```
+`kExtendType` enum defines behaviour for gradients and bitmaps outside their bounds.   
+* `Clamp`
+* `Wrap`
+
+### kStrokeStyle
 ```c++
 enum class kStrokeStyle
 {
@@ -58,6 +65,17 @@ enum class kStrokeStyle
     Custom     = 6
 };
 ```
+`kStrokeStyle` enum defines stroke pattern style for `kStroke` object.   
+* `Clear` - stroke operation will not be performed.
+* `Solid` - stroke operation will be done using solid line.
+* `Dot` - stroke operation will use dot pattern (1, 1).
+* `Dash` - stroke operation will use dash pattern (3, 1).
+* `DashDot` - stroke operation will use dash-dot pattern (3, 1, 1, 1).
+* `DashDotDot` - stroke operation will use dash-dot-dot pattern (3, 1, 1, 1, 1, 1).
+* `Custom` - stroke operation will use custom pattern.   
+Result of applying different stroke styles can be seen in [[stroke styles and pens example|examples#7-stroke-styles-and-pens]].
+
+### kCapStyle
 ```c++
 enum class kCapStyle
 {
@@ -66,6 +84,13 @@ enum class kCapStyle
     Round  = 2
 };
 ```
+`kCapStyle` enum defines cap style for line ends or dashes within line stroke pattern.   
+* `Flat` - flat cap.
+* `Square` - square cap.
+* `Round` - round cap.   
+Result of applying different cap styles can be seen in [[stroke styles and pens example|examples#7-stroke-styles-and-pens]].
+
+### kLineJoin
 ```c++
 enum class kLineJoin
 {
@@ -74,6 +99,13 @@ enum class kLineJoin
     Round = 2
 };
 ```
+`kLineJoin` enum defines style of line join between multiple line segments.   
+* `Miter` - miter join.
+* `Bevel` - bevel join.
+* `Round` - round join.   
+Result of applying different line joins can be seen in [[stroke styles and pens example|examples#7-stroke-styles-and-pens]].
+
+### kBrushStyle
 ```c++
 enum class kBrushStyle
 {
@@ -84,6 +116,15 @@ enum class kBrushStyle
     Bitmap         = 4
 };
 ```
+`kBrushStyle` enum defines brush style and affects behaviour of fill operation. It's not explicitly used to construct brush objects.   
+* `Clear` - fill operation will not be performed by brush of that type.
+* `Solid` - fill operation will be performed using solid color.
+* `LinearGradient` - fill operation will be performed using linear gradient. Gradient colors are defined by `kGradient` object.
+* `RadialGradient` - fill operation will be performed using radial gradient. Gradient colors are defined by `kGradient` object.
+* `Bitmap` - fill operation will be performed using bitmap iamge (pattern).   
+Result of applying solid color brush can be seen in [[basic filled shapes example|examples#2-basic-filled-shapes]]. Result of applying different gradient brushes can be seen in [[gradients and gradient brushes example|examples#6-gradients-and-gradient-brushes]]. Result of applyign bitmap brush can be seen in [[bitmaps example|examples#5-bitmaps]].
+
+### kFontStyle
 ```c++
 struct kFontStyle
 {
@@ -94,16 +135,24 @@ struct kFontStyle
         Strikethrough = 0x08
     };
 
-    kFontStyle() : p_value() {}
-    kFontStyle(Style value) : p_value(value) {}
-    operator uint32_t() const { return p_value; }
-    kFontStyle operator=(const Style value) { p_value = value; return *this; }
-    kFontStyle operator=(const uint32_t value) { p_value = value; return *this; }
+    kFontStyle() : p_value();
+    kFontStyle(Style value);
+    operator uint32_t() const;
+    kFontStyle operator=(const Style value);
+    kFontStyle operator=(const uint32_t value);
 
 private:
     uint32_t p_value;
 };
 ```
+`kFontStyle` flags set defines style flags for font object.   
+* `Bold` - font will be **bold**.
+* `Italic` - font will be *italic*.
+* `Underline` - underlined font.
+* `Strikethrough` - striked out font.   
+Result of applying different flags to font can be seen in [[text and fonts example|examples#3-text-and-fonts]].
+
+### kTextOrigin
 ```c++
 enum class kTextOrigin
 {
@@ -111,6 +160,8 @@ enum class kTextOrigin
     BaseLine = 1
 };
 ```
+
+### kBitmapFormat
 ```c++
 enum class kBitmapFormat
 {
