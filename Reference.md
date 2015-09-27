@@ -1,4 +1,6 @@
-Canvas API reference
+Full reference for canvas API types and classes.
+[[Basic data types|reference#basic-data-types]]
+[[Basic data types|reference#basic-data-types]]
 
 # Basic data types
 
