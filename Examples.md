@@ -288,8 +288,22 @@ for (int n = 0; n < 5; ++n) {
 ```
 Result:  
 ![Filling mask with brush](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/maskfill.png)   
+Bitmap can be used as source for bitmap brush object. Bitmap brush can be used to fill any arbitrary shape with texture.
+```c++
+kBitmap bitmap(width, height, kBitmapFormat::Color32BitAlphaPremultiplied);
+// load image data here with your preffered way into memory pointed to by
+// "data" pointer and pass amount of bytes per row in "pitch" variable
+bitmap.Update(nullptr, format, pitch, data);
+
+kBrush brush(kExtendType::Wrap, kExtendType::Wrap, &bitmap);
+canvas.RoundedRectangle(kRect(10, 25, 100, 115), kSize(10), nullptr, &brush);
+canvas.Ellipse(kRect(120, 25, 210, 115), nullptr, &brush);
+```
+Result:  
+![Bitmap brush](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/bitmapbrush.png)   
 **Reference**
 * [[kBitmap|Reference#kbitmap]]
+* [[kBrush|Reference#kbrush]]
 * [[kCanvas|Reference#kcanvas]]
 
 ## 6. Gradients and gradient brushes
