@@ -9,9 +9,10 @@ kContextCanvas canvas(DeviceContext);
 ```
 1. [[Basic shapes|examples#1-basic-shapes]]
 1. [[Basic filled shapes|examples#2-basic-filled-shapes]]
-1. [[Paths|examples#3-paths]]
-1. [[Bitmaps|examples#4-bitmaps]]
-1. [[Gradients and gradient brushes|examples#5-gradients-and-gradient-brushes]]
+1. [[Text and fonts|examples#3-text-and-fonts]]
+1. [[Paths|examples#4-paths]]
+1. [[Bitmaps|examples#5-bitmaps]]
+1. [[Gradients and gradient brushes|examples#6-gradients-and-gradient-brushes]]
 
 ## 1. Basic shapes
 
@@ -104,7 +105,69 @@ Result:
 * [[kBrush|Reference#kbrush]]
 * [[kCanvas|Reference#kcanvas]]
 
-## 3. Paths
+## 3. Text and fonts
+
+Canvas able to render and measure text. `kFont` object defines font properties for rendering text: face name, size and style (bold, italic, underline and strikethrough). Text can be painted as single line or with simple layout inside defined rectangle. Different metrics can be queried for whole font or individual glyths. Text outline can be added to path object (this is demonstrated in [[next sample|examples#4-paths]]).
+```c++
+const char *text1 = "Text example";
+const char *text2 = "Test\nline\nbreak";
+const char *text3 = "Text example with  line breaks\n\nand word wrapping";
+
+kGradient gradient(kColor(130, 218, 255), kColor(63, 72, 204));
+kBrush brush(kPoint(10, 10), kPoint(210, 190), gradient);
+canvas.Text(kPoint(10, 10), text1, -1, bigfont, &brush);
+
+kSize bounds;
+kSize sz = canvas.TextSize(text1, -1, bigfont, &bounds);
+
+kPen pen1(kColor(130, 218, 255), 1, kStrokeStyle::Dot);
+kPen pen2(kColor(255, 218, 130), 1, kStrokeStyle::Dot);
+canvas.Rectangle(kRect(kPoint(10, 10) + 0.5f, sz), &pen1, nullptr);
+canvas.Rectangle(kRect(kPoint(10, 10) + 0.5f, bounds), &pen2, nullptr);
+
+canvas.Text(kPoint(320, 130), text2, -1, normal, &brush);
+
+kFontMetrics m;
+canvas.GetFontMetrics(bigfont, &m);
+canvas.Line(
+    kPoint(10, 10 + m.ascent),
+    kPoint(10 + sz.width, 10 + m.ascent), &pen1
+);
+canvas.Line(
+    kPoint(10, 10 + m.ascent - m.xheight),
+    kPoint(10 + sz.width, 10 + m.ascent - m.xheight), &pen1
+);
+canvas.Line(
+    kPoint(10, 10 + m.ascent - m.capheight),
+    kPoint(10 + sz.width, 10 + m.ascent - m.capheight), &pen1
+);
+
+canvas.Text(kPoint(320, 10), "Normal", -1, normal, &brush);
+canvas.Text(kPoint(320, 30), "Bold", -1, bold, &brush);
+canvas.Text(kPoint(320, 50), "Italic", -1, italic, &brush);
+canvas.Text(kPoint(320, 70), "Underline", -1, underline, &brush);
+canvas.Text(kPoint(320, 90), "Strikethrough", -1, strike, &brush);
+
+
+kRect textrect(10, 80, 300, 260);
+canvas.Rectangle(textrect, &pen1, nullptr);
+
+kTextOutProperties op;
+op.ignorelinebreaks = true;
+op.multiline        = true;
+op.mergespaces      = true;
+op.ellipses         = true;
+op.interval         = 0;
+canvas.Text(textrect, text3, -1, bigfont, &brush, &op);
+```
+Result:  
+![Text and fonts](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/text.png)   
+**Reference**
+* [[kFont|Reference#kfont]]
+* [[kBrush|Reference#kbrush]]
+* [[kCanvas|Reference#kcanvas]]
+
+## 4. Paths
 When simple shapes aren't enough path object can be used to construct any shape. Paths represented by `kPath` objects. This example shows how to use path object to construct complex shape and then paint it on canvas. Path object only defines shape and doesn't define any other properties (such as stroke or fill properties).
 ```c++
 kPath path;
@@ -168,7 +231,8 @@ Result:
 * [[kBrush|Reference#kbrush]]
 * [[kCanvas|Reference#kcanvas]]
 
-## 4. Bitmaps
+## 5. Bitmaps
+
 Bitmaps store arbitrary two-dimensional image data. To create empty bitmap pass width, height and pixel format to `kBitmap` object constructor. Bitmap is initialized with all components set to 0 (fully transparent). Whole or part of bitmap data can be initialized with `Update` function.
 > Canvas API doesn't handle loading image data from files. Any suitable library or API could be used to load image data from files.
 
@@ -220,7 +284,8 @@ Result:
 * [[kBitmap|Reference#kbitmap]]
 * [[kCanvas|Reference#kcanvas]]
 
-## 5. Gradients and gradient brushes
+## 6. Gradients and gradient brushes
+
 Previous examples use solid color brush to fill shapes. This example shows how to use different gradient brushes. Special `kGradient` object defines properties of gradient – set of colors at certain positions within 0 to 1 range. Two types of brushes can be created using `kGradient` object. First one is linear gradient brush. Second one is radial gradient brush.
 ```c++
 kFont font("Tahoma", 12);
@@ -272,7 +337,7 @@ Result:
 ![Gradients and gradient brushes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/gradients.png)   
 **Reference**
 * [[kGradient|Reference#kgradient]]
-* [[kPen|Reference#kpen]]
 * [[kBrush|Reference#kbrush]]
+* [[kPen|Reference#kpen]]
 * [[kFont|Reference#kfont]]
 * [[kCanvas|Reference#kcanvas]]
