@@ -14,6 +14,7 @@ kContextCanvas canvas(DeviceContext);
 1. [[Bitmaps|examples#5-bitmaps]]
 1. [[Gradients and gradient brushes|examples#6-gradients-and-gradient-brushes]]
 1. [[Stroke styles and pens|examples#7-stroke-styles-and-pens]]
+1. [[Clipping and masking|examples#8-clipping-and-masking]]
 
 ## 1. Basic shapes
 
@@ -511,4 +512,73 @@ Result:
 **Reference**
 * [[kStroke|Reference#kstroke]]
 * [[kPen|Reference#kpen]]
+* [[kCanvas|Reference#kcanvas]]
+
+## 8. Clipping and masking
+
+All painting operations can be clipped or masked. Clipping is a restriction of painting to some arbitrary shape. Path object can be used as shape source for clipping. Following example shows how to clip painting to shape defined by path object.
+```c++
+kPen pen(kColor(63, 72, 204), 4);
+kBrush brush(kColor(130, 218, 255));
+kFont font("Tahoma", 12);
+
+kPath textpath;
+textpath.MoveTo(kPoint(10, 20));
+textpath.Text("Text clip path", -1, &font);
+textpath.Commit();
+
+kTransform tfm;
+tfm.translateby(-15, 0);
+canvas.BeginClippedDrawing(&textpath, tfm);
+
+canvas.Rectangle(kRect(10, 25, 50, 65), &pen, &brush);
+canvas.RoundedRectangle(kRect(60, 25, 100, 65), kSize(5, 5), &pen, &brush);
+canvas.Ellipse(kRect(110, 25, 150, 65), &pen, &brush);
+
+const kPoint points[] = {
+    kPoint(180, 25),
+    kPoint(200, 45),
+    kPoint(180, 65),
+    kPoint(160, 45)
+};
+canvas.Polygon(points, 4, &pen, &brush);
+
+canvas.EndClippedDrawing();
+```
+Result:  
+![Clipping](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/clipping.png)   
+Painting can be masked with mask bitmap. Following example shows how to use mask bitmap to mask out unwanted areas of painting.
+```c++
+kPen pen(kColor(255, 127, 39), 4);
+kBrush brush(kColor(255, 201, 14));
+
+kBitmap mask(width, height, kBitmapFormat::Mask8Bit);
+// load image data here with your preffered way into memory pointed to by
+// "data" pointer and pass amount of bytes per row in "pitch" variable
+mask.Update(nullptr, format, pitch, data);
+
+kTransform tfm;
+tfm.scale(0.5f, 0.5f);
+tfm.translateby(-25, 15);
+canvas.BeginClippedDrawing(&mask, tfm, kExtendType::Wrap, kExtendType::Wrap);
+
+canvas.Rectangle(kRect(10, 25, 50, 65), &pen, &brush);
+canvas.RoundedRectangle(kRect(60, 25, 100, 65), kSize(5, 5), &pen, &brush);
+canvas.Ellipse(kRect(110, 25, 150, 65), &pen, &brush);
+
+const kPoint points[] = {
+    kPoint(180, 25),
+    kPoint(200, 45),
+    kPoint(180, 65),
+    kPoint(160, 45)
+};
+canvas.Polygon(points, 4, &pen, &brush);
+
+canvas.EndClippedDrawing();
+```
+Result:  
+![Masking](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/masking.png)   
+**Reference**
+* [[kPath|Reference#kpath]]
+* [[kBitmap|Reference#kbitmap]]
 * [[kCanvas|Reference#kcanvas]]
