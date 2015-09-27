@@ -426,27 +426,42 @@ kPen pen0(kColor(36, 196, 92), 10, &flat);
 canvas.Line(kPoint(10, y), kPoint(110, y), &pen0);
 y += 15;
 
-kStroke square(kStrokeStyle::Solid, kLineJoin::Miter, kCapStyle::Square, kCapStyle::Square, kCapStyle::Square);
+kStroke square(
+    kStrokeStyle::Solid, kLineJoin::Miter,
+    kCapStyle::Square, kCapStyle::Square, kCapStyle::Square
+);
 kPen pen1(kColor(36, 196, 92), 10, &square);
 canvas.Line(kPoint(10, y), kPoint(110, y), &pen1);
 y += 15;
 
-kStroke round(kStrokeStyle::Solid, kLineJoin::Miter, kCapStyle::Round, kCapStyle::Round, kCapStyle::Round);
+kStroke round(
+    kStrokeStyle::Solid, kLineJoin::Miter,
+    kCapStyle::Round, kCapStyle::Round, kCapStyle::Round
+);
 kPen pen2(kColor(36, 196, 92), 10, &round);
 canvas.Line(kPoint(10, y), kPoint(110, y), &pen2);
 y += 15;
 
-kStroke rounddash(kStrokeStyle::Dash, kLineJoin::Miter, kCapStyle::Flat, kCapStyle::Flat, kCapStyle::Round);
+kStroke rounddash(
+    kStrokeStyle::Dash, kLineJoin::Miter,
+    kCapStyle::Flat, kCapStyle::Flat, kCapStyle::Round
+);
 kPen pen3(kColor(36, 196, 92), linewidth, &rounddash);
 canvas.Line(kPoint(10, y), kPoint(110, y), &pen3);
 y += 15;
 
-kStroke rounddashdot(kStrokeStyle::DashDot, kLineJoin::Miter, kCapStyle::Flat, kCapStyle::Flat, kCapStyle::Round);
+kStroke rounddashdot(
+    kStrokeStyle::DashDot, kLineJoin::Miter,
+    kCapStyle::Flat, kCapStyle::Flat, kCapStyle::Round
+);
 kPen pen4(kColor(36, 196, 92), linewidth, &rounddashdot);
 canvas.Line(kPoint(10, y), kPoint(110, y), &pen4);
 y += 15;
 
-kStroke rounddot(kStrokeStyle::Dot, kLineJoin::Miter, kCapStyle::Flat, kCapStyle::Flat, kCapStyle::Round);
+kStroke rounddot(
+    kStrokeStyle::Dot, kLineJoin::Miter,
+    kCapStyle::Flat, kCapStyle::Flat, kCapStyle::Round
+);
 kPen pen5(kColor(36, 196, 92), linewidth, &rounddot);
 canvas.Line(kPoint(10, y), kPoint(110, y), &pen5);
 ```
