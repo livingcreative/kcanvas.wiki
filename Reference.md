@@ -161,6 +161,41 @@ enum class kBitmapFormat
 };
 ```
 
+### kTextFlags
+```c++
+struct kTextFlags
+{
+    enum Flags
+    {
+        Multiline        = 0x01,
+        IgnoreLineBreaks = 0x02,
+        MergeSpaces      = 0x04,
+        Ellipses         = 0x08
+    };
+};
+```
+
+### kTextHorizontalAlignment
+```c++
+enum class kTextHorizontalAlignment
+{
+    Left    = 0,
+    Center  = 1,
+    Right   = 2,
+    Justify = 3
+};
+```
+
+### kTextVerticalAlignment
+```c++
+enum class kTextVerticalAlignment
+{
+    Top    = 0,
+    Middle = 1,
+    Bottom = 2
+};
+```
+
 ## Structures
 ```c++
 struct kColor
@@ -369,18 +404,6 @@ struct kGlyphMetrics
 };
 ```
 ```c++
-struct kTextFlags
-{
-    enum Flags
-    {
-        Multiline        = 0x01,
-        IgnoreLineBreaks = 0x02,
-        MergeSpaces      = 0x04,
-        Ellipses         = 0x08
-    };
-};
-```
-```c++
 struct kTextSizeProperties
 {
     kTextFlags flags;
@@ -388,23 +411,6 @@ struct kTextSizeProperties
     kScalar    indent;
     kScalar    defaulttabwidth;
     kSize      bounds;
-};
-```
-```c++
-enum class kTextHorizontalAlignment
-{
-    Left    = 0,
-    Center  = 1,
-    Right   = 2,
-    Justify = 3
-};
-```
-```c++
-enum class kTextVerticalAlignment
-{
-    Top    = 0,
-    Middle = 1,
-    Bottom = 2
 };
 ```
 ```c++
