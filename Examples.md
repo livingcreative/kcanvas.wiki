@@ -126,18 +126,18 @@ kGradient gradient(kColor(130, 218, 255), kColor(63, 72, 204));
 kBrush brush(kPoint(10, 10), kPoint(210, 190), gradient);
 canvas.Text(kPoint(10, 10), text1, -1, bigfont, &brush);
 
-kSize bounds;
-kSize sz = canvas.TextSize(text1, -1, &bigfont, &bounds);
+kRect bounds;
+kSize sz = canvas.TextSize(text1, -1, &bigfont, nullptr, &bounds);
 
 kPen pen1(kColor(130, 218, 255), 1, kStrokeStyle::Dot);
 kPen pen2(kColor(255, 218, 130), 1, kStrokeStyle::Dot);
 canvas.Rectangle(kRect(kPoint(10, 10) + 0.5f, sz), &pen1, nullptr);
-canvas.Rectangle(kRect(kPoint(10, 10) + 0.5f, bounds), &pen2, nullptr);
+canvas.Rectangle(bounds + (kPoint(10, 10) + 0.5f), &pen2, nullptr);
 
 canvas.Text(kPoint(320, 130), text2, -1, &normal, &brush);
 
 kFontMetrics m;
-canvas.GetFontMetrics(&bigfont, &m);
+canvas.GetFontMetrics(&bigfont, m);
 canvas.Line(
     kPoint(10, 10 + m.ascent),
     kPoint(10 + sz.width, 10 + m.ascent), &pen1
@@ -162,11 +162,12 @@ kRect textrect(10, 80, 300, 260);
 canvas.Rectangle(textrect, &pen1, nullptr);
 
 kTextOutProperties op;
-op.ignorelinebreaks = true;
-op.multiline        = true;
-op.mergespaces      = true;
-op.ellipses         = true;
-op.interval         = 0;
+op.flags =
+    kTextFlags::IgnoreLineBreaks |
+    kTextFlags::Multiline        |
+    kTextFlags::MergeSpaces      |
+    kTextFlags::Ellipses;
+op.interval = 0;
 canvas.Text(textrect, text3, -1, &bigfont, &brush, &op);
 ```
 Result:  
