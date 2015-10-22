@@ -134,15 +134,6 @@ struct kFontStyle
         Underline     = 0x04,
         Strikethrough = 0x08
     };
-
-    kFontStyle() : p_value();
-    kFontStyle(Style value);
-    operator uint32_t() const;
-    kFontStyle operator=(const Style value);
-    kFontStyle operator=(const uint32_t value);
-
-private:
-    uint32_t p_value;
 };
 ```
 `kFontStyle` flags set defines style flags for font object.   
@@ -360,41 +351,71 @@ struct kFontMetrics
     kScalar ascent;
     kScalar descent;
     kScalar height;
-    kScalar capheight;
-    kScalar xheight;
     kScalar linegap;
     kScalar underlinepos;
     kScalar underlinewidth;
     kScalar strikethroughpos;
     kScalar strikethroughwidth;
+    kScalar capheight;
+    kScalar xheight;
 };
 ```
 ```c++
 struct kGlyphMetrics
 {
-    kScalar a;
-    kScalar b;
-    kScalar c;
+    kScalar leftbearing;
+    kScalar advance;
+    kScalar rightbearing;
+};
+```
+```c++
+struct kTextFlags
+{
+    enum Flags
+    {
+        Multiline        = 0x01,
+        IgnoreLineBreaks = 0x02,
+        MergeSpaces      = 0x04,
+        Ellipses         = 0x08
+    };
 };
 ```
 ```c++
 struct kTextSizeProperties
 {
-    bool    multiline;
-    bool    ignorelinebreaks;
-    bool    mergespaces;
-    kSize   bounds;
-    kScalar interval;
+    kTextFlags flags;
+    kScalar    interval;
+    kScalar    indent;
+    kScalar    defaulttabwidth;
+    kSize      bounds;
+};
+```
+```c++
+enum class kTextHorizontalAlignment
+{
+    Left    = 0,
+    Center  = 1,
+    Right   = 2,
+    Justify = 3
+};
+```
+```c++
+enum class kTextVerticalAlignment
+{
+    Top    = 0,
+    Middle = 1,
+    Bottom = 2
 };
 ```
 ```c++
 struct kTextOutProperties
 {
-    bool    multiline;
-    bool    ignorelinebreaks;
-    bool    mergespaces;
-    bool    ellipses;
-    kScalar interval;
+    kTextFlags               flags;
+    kScalar                  interval;
+    kScalar                  indent;
+    kScalar                  defaulttabwidth;
+    kTextHorizontalAlignment horzalign;
+    kTextVerticalAlignment   vertalign;
 };
 ```
 
@@ -538,12 +559,12 @@ public:
     kTextService();
     ~kTextService();
 
-    void GetFontMetrics(const kFont *font, kFontMetrics *metrics);
+    void GetFontMetrics(const kFont *font, kFontMetrics &metrics);
     void GetGlyphMetrics(const kFont *font, size_t first, size_t last, kGlyphMetrics *metrics);
 
     kSize TextSize(
         const char *text, int count, const kFont *font,
-        kSize *bounds = nullptr, const kTextSizeProperties *properties = nullptr
+        const kTextSizeProperties *properties = nullptr, kRect *bounds = nullptr
     );
 };
 ```
