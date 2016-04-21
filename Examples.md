@@ -22,13 +22,13 @@ Canvas supports several commands to stroke simple shapes (line, bezier line, arc
 ```c++
 kPen pen(kColor(0, 162, 232), 5);
 
-canvas.Line(kPoint(10, 10), kPoint(50, 50), &pen);
+canvas.Line(kPoint(10, 10), kPoint(50, 50), pen);
 canvas.Bezier(
     kPoint(60, 10), kPoint(90, 10),
     kPoint(100, 20), kPoint(100, 50),
-    &pen
+    pen
 );
-canvas.Arc(kRect(110, 10, 150, 50), 0, 270, &pen);
+canvas.Arc(kRect(110, 10, 150, 50), 0, 270, pen);
 
 const kPoint linepoints[] = {
     kPoint(180, 10),
@@ -36,7 +36,7 @@ const kPoint linepoints[] = {
     kPoint(180, 50),
     kPoint(160, 30)
 };
-canvas.PolyLine(linepoints, 4, &pen);
+canvas.PolyLine(linepoints, 4, pen);
 
 const kPoint linepointsbezier[] = {
     kPoint(230, 10),
@@ -53,7 +53,7 @@ const kPoint linepointsbezier[] = {
     kPoint(220, 30),
     kPoint(210, 30)
 };
-canvas.PolyBezier(linepointsbezier, 10, &pen);
+canvas.PolyBezier(linepointsbezier, 10, pen);
 ```
 Result:  
 ![Basic shapes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/basicshapes.png)   
@@ -124,38 +124,38 @@ kFont strike("Times New Roman", 12, kFontStyle::Strikethrough);
 
 kGradient gradient(kColor(130, 218, 255), kColor(63, 72, 204));
 kBrush brush(kPoint(10, 10), kPoint(210, 190), gradient);
-canvas.Text(kPoint(10, 10), text1, -1, bigfont, &brush);
+canvas.Text(kPoint(10, 10), text1, -1, bigfont, brush);
 
 kRect bounds;
-kSize sz = canvas.TextSize(text1, -1, &bigfont, nullptr, &bounds);
+kSize sz = canvas.TextSize(text1, -1, bigfont, nullptr, &bounds);
 
 kPen pen1(kColor(130, 218, 255), 1, kStrokeStyle::Dot);
 kPen pen2(kColor(255, 218, 130), 1, kStrokeStyle::Dot);
 canvas.Rectangle(kRect(kPoint(10, 10) + 0.5f, sz), &pen1, nullptr);
 canvas.Rectangle(bounds + (kPoint(10, 10) + 0.5f), &pen2, nullptr);
 
-canvas.Text(kPoint(320, 130), text2, -1, &normal, &brush);
+canvas.Text(kPoint(320, 130), text2, -1, normal, brush);
 
 kFontMetrics m;
-canvas.GetFontMetrics(&bigfont, m);
+canvas.GetFontMetrics(bigfont, m);
 canvas.Line(
     kPoint(10, 10 + m.ascent),
-    kPoint(10 + sz.width, 10 + m.ascent), &pen1
+    kPoint(10 + sz.width, 10 + m.ascent), pen1
 );
 canvas.Line(
     kPoint(10, 10 + m.ascent - m.xheight),
-    kPoint(10 + sz.width, 10 + m.ascent - m.xheight), &pen1
+    kPoint(10 + sz.width, 10 + m.ascent - m.xheight), pen1
 );
 canvas.Line(
     kPoint(10, 10 + m.ascent - m.capheight),
-    kPoint(10 + sz.width, 10 + m.ascent - m.capheight), &pen1
+    kPoint(10 + sz.width, 10 + m.ascent - m.capheight), pen1
 );
 
-canvas.Text(kPoint(320, 10), "Normal", -1, &normal, &brush);
-canvas.Text(kPoint(320, 30), "Bold", -1, &bold, &brush);
-canvas.Text(kPoint(320, 50), "Italic", -1, &italic, &brush);
-canvas.Text(kPoint(320, 70), "Underline", -1, &underline, &brush);
-canvas.Text(kPoint(320, 90), "Strikethrough", -1, &strike, &brush);
+canvas.Text(kPoint(320, 10), "Normal", -1, normal, brush);
+canvas.Text(kPoint(320, 30), "Bold", -1, bold, brush);
+canvas.Text(kPoint(320, 50), "Italic", -1, italic, brush);
+canvas.Text(kPoint(320, 70), "Underline", -1, underline, brush);
+canvas.Text(kPoint(320, 90), "Strikethrough", -1, strike, brush);
 
 
 kRect textrect(10, 80, 300, 260);
@@ -168,7 +168,7 @@ op.flags =
     kTextFlags::MergeSpaces      |
     kTextFlags::Ellipses;
 op.interval = 0;
-canvas.Text(textrect, text3, -1, &bigfont, &brush, &op);
+canvas.Text(textrect, text3, -1, bigfont, brush, &op);
 ```
 Result:  
 ![Text and fonts](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/text.png)   
@@ -222,7 +222,7 @@ path.LineTo(kPoint(330, 110));
 // text
 kFont font("Tahoma", 30, kFontStyle::Bold); 
 path.MoveTo(kPoint(140, 110));
-path.Text("Text path", -1, &font);
+path.Text("Text path", -1, font);
 
 path.Commit();
 
@@ -231,7 +231,7 @@ kPen pen(kColor(36, 92, 196), 2);
 kGradient gradient(kColor(255, 177, 125), kColor(237, 28, 36));
 kBrush brush(kPoint(0, 0), kPoint(330, 190), gradient);
 
-canvas.DrawPath(&path, &pen, &brush);
+canvas.DrawPath(path, &pen, &brush);
 ```
 Result:  
 ![Paths](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/path.png)   
@@ -255,12 +255,12 @@ bitmap.Update(nullptr, format, pitch, data);
 Whole or any part of bitmap can be painted to canvas. Bitmap can be scaled or modulated by additional opacity value.
 ```c++
 // paint whole bitmap at (10, 10) with 0.75 opacity
-canvas.DrawBitmap(&bitmap, kPoint(10, 10), 0.75f);
+canvas.DrawBitmap(bitmap, kPoint(10, 10), 0.75f);
 // paint part of the bitmap
-canvas.DrawBitmap(&bitmap, kPoint(50, 40), kPoint(40, 30), kSize(80));
+canvas.DrawBitmap(bitmap, kPoint(50, 40), kPoint(40, 30), kSize(80));
 // paint scaled part of the bitmap
 canvas.DrawBitmap(
-    &bitmap,
+    bitmap,
     kPoint(270, 10), kSize(256),
     kPoint(40, 30), kSize(80)
 );
@@ -282,7 +282,7 @@ kBrush fill1(kPoint(10, 10), kPoint(230, 245), gradient1);
 
 for (int n = 0; n < 5; ++n) {
     canvas.DrawMask(
-        &mask, n & 1 ? &fill0 : &fill1,
+        mask, n & 1 ? fill0 : fill1,
         kPoint(kScalar(n * 30) + 10, 10), kSize(kScalar(n * 10) + 50),
         kPoint(), mask.size()
     );
@@ -316,7 +316,7 @@ kFont font("Tahoma", 12);
 kBrush black(kColor::Black);
 
 
-canvas.Text(kPoint(), "Linear gradient", -1, &font, &black);
+canvas.Text(kPoint(), "Linear gradient", -1, font, black);
 
 kGradient gradient0(kColor(255, 177, 125), kColor(237, 28, 36));
 kGradient gradient1(kColor(130, 218, 255), kColor(63, 72, 204));
@@ -328,7 +328,7 @@ kBrush linear1(kPoint(190, 25), kPoint(100, 115), gradient1);
 canvas.Rectangle(kRect(100, 25, 190, 115), nullptr, &linear1);
 
 
-canvas.Text(kPoint(200, 0), "Radial gradient", -1, &font, &black);
+canvas.Text(kPoint(200, 0), "Radial gradient", -1, font, black);
 
 kBrush radial0(kPoint(245, 70), kPoint(0, 0), kSize(40, 40), gradient0);
 canvas.Rectangle(kRect(200, 25, 290, 115), nullptr, &radial0);
@@ -337,7 +337,7 @@ kBrush radial1(kPoint(345, 70), kPoint(20, 20), kSize(40, 40), gradient1);
 canvas.Rectangle(kRect(300, 25, 390, 115), nullptr, &radial1);
 
 
-canvas.Text(kPoint(400, 0), "Linear gradient 12 colors", -1, &font, &black);
+canvas.Text(kPoint(400, 0), "Linear gradient 12 colors", -1, font, black);
 
 const kGradientStop stops[] = {
     kGradientStop(kColor(255, 0, 0), 0.08f),
@@ -380,14 +380,14 @@ for (int n = 0; n < 6; ++n) {
     kPen pen(kColor(196, 36, 92), widths[n]);
     canvas.Line(
         kPoint(10, y + offsets[n]),
-        kPoint(110, y + offsets[n]), &pen
+        kPoint(110, y + offsets[n]), pen
     );
 
     char buf[32];
     sprintf(buf, "%.fpx", widths[n]);
     canvas.Text(
         kPoint(120, y + offsets[n] - 10),
-        buf, -1, &font, &black
+        buf, -1, font, black
     );
 
     y += umax(widths[n], kScalar(10)) * 2;
@@ -400,14 +400,14 @@ Line style and caps can be configured with `kStroke` object. `kStroke` object ca
 kFont font("Tahoma", 12);
 kBrush black(kColor::Black);
 
-canvas.Text(kPoint(120, 15), "Solid", -1, &font, &black);
-canvas.Text(kPoint(120, 30), "Dot", -1, &font, &black);
-canvas.Text(kPoint(120, 45), "Dash", -1, &font, &black);
-canvas.Text(kPoint(120, 60), "Dash dot", -1, &font, &black);
-canvas.Text(kPoint(120, 75), "Dash dot dot", -1, &font, &black);
-canvas.Text(kPoint(120, 90), "Flat cap", -1, &font, &black);
-canvas.Text(kPoint(120, 105), "Square cap", -1, &font, &black);
-canvas.Text(kPoint(120, 120), "Round cap", -1, &font, &black);
+canvas.Text(kPoint(120, 15), "Solid", -1, font, black);
+canvas.Text(kPoint(120, 30), "Dot", -1, font, black);
+canvas.Text(kPoint(120, 45), "Dash", -1, font, black);
+canvas.Text(kPoint(120, 60), "Dash dot", -1, font, black);
+canvas.Text(kPoint(120, 75), "Dash dot dot", -1, font, black);
+canvas.Text(kPoint(120, 90), "Flat cap", -1, font, black);
+canvas.Text(kPoint(120, 105), "Square cap", -1, font, black);
+canvas.Text(kPoint(120, 120), "Round cap", -1, font, black);
 
 const kStrokeStyle styles[5] = {
     kStrokeStyle::Solid, kStrokeStyle::Dot, kStrokeStyle::Dash,
@@ -419,12 +419,12 @@ const kScalar linewidth = 4;
 kScalar y = 25;
 for (int n = 0; n < 5; ++n) {
     kPen pen(kColor(196, 36, 92), linewidth, styles[n]);
-    canvas.Line(kPoint(10, y), kPoint(110, y), &pen);
+    canvas.Line(kPoint(10, y), kPoint(110, y), pen);
     y += 15;
 }
 
 kStroke flat(kStrokeStyle::Solid, kLineJoin::Miter);
-kPen pen0(kColor(36, 196, 92), 10, &flat);
+kPen pen0(kColor(36, 196, 92), 10, flat);
 canvas.Line(kPoint(10, y), kPoint(110, y), &pen0);
 y += 15;
 
@@ -432,40 +432,40 @@ kStroke square(
     kStrokeStyle::Solid, kLineJoin::Miter,
     kCapStyle::Square, kCapStyle::Square, kCapStyle::Square
 );
-kPen pen1(kColor(36, 196, 92), 10, &square);
-canvas.Line(kPoint(10, y), kPoint(110, y), &pen1);
+kPen pen1(kColor(36, 196, 92), 10, square);
+canvas.Line(kPoint(10, y), kPoint(110, y), pen1);
 y += 15;
 
 kStroke round(
     kStrokeStyle::Solid, kLineJoin::Miter,
     kCapStyle::Round, kCapStyle::Round, kCapStyle::Round
 );
-kPen pen2(kColor(36, 196, 92), 10, &round);
-canvas.Line(kPoint(10, y), kPoint(110, y), &pen2);
+kPen pen2(kColor(36, 196, 92), 10, round);
+canvas.Line(kPoint(10, y), kPoint(110, y), pen2);
 y += 15;
 
 kStroke rounddash(
     kStrokeStyle::Dash, kLineJoin::Miter,
     kCapStyle::Flat, kCapStyle::Flat, kCapStyle::Round
 );
-kPen pen3(kColor(36, 196, 92), linewidth, &rounddash);
-canvas.Line(kPoint(10, y), kPoint(110, y), &pen3);
+kPen pen3(kColor(36, 196, 92), linewidth, rounddash);
+canvas.Line(kPoint(10, y), kPoint(110, y), pen3);
 y += 15;
 
 kStroke rounddashdot(
     kStrokeStyle::DashDot, kLineJoin::Miter,
     kCapStyle::Flat, kCapStyle::Flat, kCapStyle::Round
 );
-kPen pen4(kColor(36, 196, 92), linewidth, &rounddashdot);
-canvas.Line(kPoint(10, y), kPoint(110, y), &pen4);
+kPen pen4(kColor(36, 196, 92), linewidth, rounddashdot);
+canvas.Line(kPoint(10, y), kPoint(110, y), pen4);
 y += 15;
 
 kStroke rounddot(
     kStrokeStyle::Dot, kLineJoin::Miter,
     kCapStyle::Flat, kCapStyle::Flat, kCapStyle::Round
 );
-kPen pen5(kColor(36, 196, 92), linewidth, &rounddot);
-canvas.Line(kPoint(10, y), kPoint(110, y), &pen5);
+kPen pen5(kColor(36, 196, 92), linewidth, rounddot);
+canvas.Line(kPoint(10, y), kPoint(110, y), pen5);
 ```
 Result:  
 ![Stroke styles](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/styles.png)   
@@ -482,31 +482,31 @@ const kPoint linepoints[] = {
 };
 
 
-canvas.Text(kPoint(10, 200), "Miter", -1, &font, &black);
+canvas.Text(kPoint(10, 200), "Miter", -1, font, black);
 
 kStroke miter(kStrokeStyle::Solid, kLineJoin::Miter);
-kPen penmiter(kColor(36, 92, 196), 10, &miter);
-canvas.PolyLine(linepoints, 4, &penmiter);
+kPen penmiter(kColor(36, 92, 196), 10, miter);
+canvas.PolyLine(linepoints, 4, penmiter);
 
 
 t.translateby(60, 0);
 canvas.SetTransform(t);
 
-canvas.Text(kPoint(10, 200), "Bevel", -1, &font, &black);
+canvas.Text(kPoint(10, 200), "Bevel", -1, font, black);
 
 kStroke bevel(kStrokeStyle::Solid, kLineJoin::Bevel);
-kPen penbevel(kColor(36, 92, 196), 10, &bevel);
-canvas.PolyLine(linepoints, 4, &penbevel);
+kPen penbevel(kColor(36, 92, 196), 10, bevel);
+canvas.PolyLine(linepoints, 4, penbevel);
 
 
 t.translateby(60, 0);
 canvas.SetTransform(t);
 
-canvas.Text(kPoint(10, 200), "Round", -1, &font, &black);
+canvas.Text(kPoint(10, 200), "Round", -1, font, black);
 
 kStroke round(kStrokeStyle::Solid, kLineJoin::Round);
-kPen penround(kColor(36, 92, 196), 10, &round);
-canvas.PolyLine(linepoints, 4, &penround);
+kPen penround(kColor(36, 92, 196), 10, round);
+canvas.PolyLine(linepoints, 4, penround);
 ```
 Result:  
 ![Line joins](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/joins.png)   
@@ -525,12 +525,12 @@ kFont font("Tahoma", 12);
 
 kPath textpath;
 textpath.MoveTo(kPoint(10, 20));
-textpath.Text("Text clip path", -1, &font);
+textpath.Text("Text clip path", -1, font);
 textpath.Commit();
 
 kTransform tfm;
 tfm.translateby(-15, 0);
-canvas.BeginClippedDrawing(&textpath, tfm);
+canvas.BeginClippedDrawing(textpath, tfm);
 
 canvas.Rectangle(kRect(10, 25, 50, 65), &pen, &brush);
 canvas.RoundedRectangle(kRect(60, 25, 100, 65), kSize(5, 5), &pen, &brush);
@@ -561,7 +561,7 @@ mask.Update(nullptr, format, pitch, data);
 kTransform tfm;
 tfm.scale(0.5f, 0.5f);
 tfm.translateby(-25, 15);
-canvas.BeginClippedDrawing(&mask, tfm, kExtendType::Wrap, kExtendType::Wrap);
+canvas.BeginClippedDrawing(mask, tfm, kExtendType::Wrap, kExtendType::Wrap);
 
 canvas.Rectangle(kRect(10, 25, 50, 65), &pen, &brush);
 canvas.RoundedRectangle(kRect(60, 25, 100, 65), kSize(5, 5), &pen, &brush);
