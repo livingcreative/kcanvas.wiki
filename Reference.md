@@ -170,7 +170,10 @@ struct kTextFlags
         Multiline        = 0x01,
         IgnoreLineBreaks = 0x02,
         MergeSpaces      = 0x04,
-        Ellipses         = 0x08
+        UseTabs          = 0x08,
+        StrictBounds     = 0x10,
+        ClipToBounds     = 0x20,
+        Ellipses         = 0x40
     };
 };
 ```
@@ -203,7 +206,7 @@ struct kColor
     uint8_t r, g, b, a;
 
     inline kColor();
-    inline kColor(const kColor &source, uint8_t _a);
+    inline kColor(const kColor source, uint8_t _a);
     inline kColor(uint8_t _r, uint8_t _g, uint8_t _b, uint8_t _a = 255);
 
     inline kColor inverse() const;
@@ -404,22 +407,23 @@ struct kGlyphMetrics
 };
 ```
 ```c++
-struct kTextSizeProperties
+struct kTextPropertiesBase
 {
     kTextFlags flags;
     kScalar    interval;
     kScalar    indent;
     kScalar    defaulttabwidth;
-    kSize      bounds;
 };
 ```
 ```c++
-struct kTextOutProperties
+struct kTextSizeProperties : public kTextPropertiesBase
 {
-    kTextFlags               flags;
-    kScalar                  interval;
-    kScalar                  indent;
-    kScalar                  defaulttabwidth;
+    kSize bounds;
+};
+```
+```c++
+struct kTextOutProperties : public kTextPropertiesBase
+{
     kTextHorizontalAlignment horzalign;
     kTextVerticalAlignment   vertalign;
 };
@@ -447,7 +451,11 @@ public:
         kScalar dashoffset = 0,
         const kScalar *strokes = nullptr, size_t count = 0
     );
+
     ~kStroke();
+
+    kStroke(const kStroke &source);
+    kStroke& operator=(const kStroke &source);
 };
 ```
 
@@ -456,12 +464,21 @@ public:
 class kGradient
 {
 public:
-    kGradient(const kColor &start, const kColor &end, kExtendType extend = kExtendType::Clamp);
-    kGradient(const kGradientStop *stops, size_t count, kExtendType extend = kExtendType::Clamp);
+    kGradient(
+        const kColor start, const kColor end,
+        kExtendType extend = kExtendType::Clamp
+    );
+
+    kGradient(
+        const kGradientStop *stops, size_t count,
+        kExtendType extend = kExtendType::Clamp
+    );
+
     ~kGradient();
 
 private:
-    kGradient(const kGradient &source) {}
+    kGradient(const kGradient &source);
+    kGradient& operator=(const kGradient &source);
 };
 ```
 
@@ -473,14 +490,17 @@ public:
     kPen();
 
     kPen(
-        const kColor &color, kScalar width = 1, kStrokeStyle style = kStrokeStyle::Solid,
+        const kColor color, kScalar width = 1, kStrokeStyle style = kStrokeStyle::Solid,
         const kScalar *strokes = nullptr, size_t count = 0
     );
 
-    kPen(const kColor &color, kScalar width, const kStroke *stroke);
-    kPen(const kBrush &brush, kScalar width, const kStroke *stroke);
-    kPen(const kPen &source);
+    kPen(const kColor color, kScalar width, const kStroke &stroke);
+    kPen(const kBrush &brush, kScalar width, const kStroke &stroke);
+
     ~kPen();
+
+    kPen(const kPen &source);
+    kPen& operator=(const kPen &source);
 };
 ```
 
@@ -490,12 +510,20 @@ class kBrush : public impl::kBrushBase
 {
 public:
     kBrush();
-    kBrush(const kColor &color);
+    kBrush(const kColor color);
     kBrush(const kPoint &start, const kPoint &end, const kGradient &gradient);
-    kBrush(const kPoint &center, const kPoint &offset, const kSize &radius, const kGradient &gradient);
-    kBrush(kExtendType xextend, kExtendType yextend, const kBitmap *bitmap);
-    kBrush(const kBrush &source);
+
+    kBrush(
+        const kPoint &center, const kPoint &offset, const kSize &radius,
+        const kGradient &gradient
+    );
+
+    kBrush(kExtendType xextend, kExtendType yextend, const kBitmap &bitmap);
+
     ~kBrush();
+
+    kBrush(const kBrush &source);
+    kBrush& operator=(const kBrush &source);
 };
 ```
 
@@ -506,8 +534,11 @@ class kFont : public impl::kFontBase
 public:
     kFont();
     kFont(const char *facename, kScalar size, uint32_t style = 0);
-    kFont(const kFont &source);
+
     ~kFont();
+
+    kFont(const kFont &source);
+    kFont& operator=(const kFont &source);
 };
 ```
 
@@ -526,7 +557,12 @@ public:
     void ArcTo(const kRect &rect, kScalar start, kScalar end);
     void PolyLineTo(const kPoint *points, size_t count);
     void PolyBezierTo(const kPoint *points, size_t count);
-    void Text(const char *text, int count, const kFont *font, kTextOrigin origin = kTextOrigin::Top);
+
+    void Text(
+        const char *text, int count, const kFont &font,
+        kTextOrigin origin = kTextOrigin::Top
+    );
+
     void Close();
 
     void Clear();
@@ -534,6 +570,7 @@ public:
 
 private:
     kPath(const kPath &source);
+    kPath& operator=(const kPath &source);
 };
 ```
 
@@ -550,10 +587,14 @@ public:
     kSize size() const;
     kBitmapFormat format() const;
 
-    void Update(const kRectInt *updaterect, kBitmapFormat sourceformat, size_t sourcepitch, void *data);
+    void Update(
+        const kRectInt *updaterect, kBitmapFormat sourceformat,
+        size_t sourcepitch, void *data
+    );
 
 private:
     kBitmap(const kBitmap &source);
+    kBitmap& operator=(const kBitmap &source);
 };
 ```
 
@@ -565,13 +606,21 @@ public:
     kTextService();
     ~kTextService();
 
-    void GetFontMetrics(const kFont *font, kFontMetrics &metrics);
-    void GetGlyphMetrics(const kFont *font, size_t first, size_t last, kGlyphMetrics *metrics);
+    void GetFontMetrics(const kFont &font, kFontMetrics &metrics);
+
+    void GetGlyphMetrics(
+        const kFont &font, size_t first, size_t last,
+        kGlyphMetrics *metrics
+    );
 
     kSize TextSize(
-        const char *text, int count, const kFont *font,
+        const char *text, int count, const kFont &font,
         const kTextSizeProperties *properties = nullptr, kRect *bounds = nullptr
     );
+
+private:
+    kTextService(const kTextService &source);
+    kTextService& operator=(const kTextService &source);
 };
 ```
 
@@ -580,61 +629,90 @@ public:
 class kCanvas : public kTextService
 {
 public:
-    void Line(const kPoint &a, const kPoint &b, const kPen *pen);
-    void Bezier(const kPoint &p1, const kPoint &p2, const kPoint &p3, const kPoint &p4, const kPen *pen);
-    void Arc(const kRect &rect, kScalar start, kScalar end, const kPen *pen);
-    void PolyLine(const kPoint *points, size_t count, const kPen *pen);
-    void PolyBezier(const kPoint *points, size_t count, const kPen *pen);
+    void Line(const kPoint &a, const kPoint &b, const kPen &pen);
+
+    void Bezier(
+        const kPoint &p1, const kPoint &p2,
+        const kPoint &p3, const kPoint &p4, const kPen &pen
+    );
+
+    void Arc(const kRect &rect, kScalar start, kScalar end, const kPen &pen);
+    void PolyLine(const kPoint *points, size_t count, const kPen &pen);
+    void PolyBezier(const kPoint *points, size_t count, const kPen &pen);
 
     void Rectangle(const kRect &rect, const kPen *pen, const kBrush *brush);
-    void RoundedRectangle(const kRect &rect, const kSize &round, const kPen *pen, const kBrush *brush);
+
+    void RoundedRectangle(
+        const kRect &rect, const kSize &round,
+        const kPen *pen, const kBrush *brush
+    );
+
     void Ellipse(const kRect &rect, const kPen *pen, const kBrush *brush);
     void Polygon(const kPoint *points, size_t count, const kPen *pen, const kBrush *brush);
-    void PolygonBezier(const kPoint *points, size_t count, const kPen *pen, const kBrush *brush);
 
-    void DrawPath(const kPath *path, const kPen *pen, const kBrush *brush);
-    void DrawPath(const kPath *path, const kPen *pen, const kBrush *brush, const kPoint &offset);
-    void DrawPath(const kPath *path, const kPen *pen, const kBrush *brush, const kTransform &transform);
-    void DrawBitmap(const kBitmap *bitmap, const kPoint &origin, kScalar sourcealpha = 1.0f);
+    void PolygonBezier(
+        const kPoint *points, size_t count,
+        const kPen *pen, const kBrush *brush
+    );
+
+    void DrawPath(const kPath &path, const kPen *pen, const kBrush *brush);
+
+    void DrawPath(
+        const kPath &path, const kPen *pen, const kBrush *brush,
+        const kPoint &offset
+    );
+
+    void DrawPath(
+        const kPath &path, const kPen *pen, const kBrush *brush,
+        const kTransform &transform
+    );
 
     void DrawBitmap(
-        const kBitmap *bitmap, const kPoint &origin, const kPoint &source, const kSize &size,
+        const kBitmap &bitmap, const kPoint &origin,
         kScalar sourcealpha = 1.0f
     );
 
     void DrawBitmap(
-        const kBitmap *bitmap, const kPoint &origin, const kSize &destsize,
+        const kBitmap &bitmap, const kPoint &origin, const kPoint &source,
+        const kSize &size, kScalar sourcealpha = 1.0f
+    );
+
+    void DrawBitmap(
+        const kBitmap &bitmap, const kPoint &origin, const kSize &destsize,
         const kPoint &source, const kSize &sourcesize, kScalar sourcealpha = 1.0f
     );
 
-    void DrawMask(const kBitmap *mask, kBrush *brush, const kPoint &origin);
+    void DrawMask(const kBitmap &mask, kBrush &brush, const kPoint &origin);
 
     void DrawMask(
-        const kBitmap *mask, kBrush *brush, const kPoint &origin,
+        const kBitmap &mask, kBrush &brush, const kPoint &origin,
         const kPoint &source, const kSize &size
     );
 
     void DrawMask(
-        const kBitmap *mask, kBrush *brush, const kPoint &origin, const kSize &destsize,
+        const kBitmap &mask, kBrush &brush, const kPoint &origin, const kSize &destsize,
         const kPoint &source, const kSize &sourcesize
     );
 
     void Text(
-        const kPoint &p, const char *text, int count, const kFont *font, const kBrush *brush,
-        kTextOrigin origin = kTextOrigin::Top
+        const kPoint &p, const char *text, int count, const kFont &font,
+        const kBrush &brush, kTextOrigin origin = kTextOrigin::Top
     );
 
     void Text(
-        const kRect &rect, const char *text, int count, const kFont *font, const kBrush *brush,
-        const kTextOutProperties *properties = nullptr
+        const kRect &rect, const char *text, int count, const kFont &font,
+        const kBrush &brush, const kTextOutProperties *properties = nullptr
     );
 
     void BeginClippedDrawing(
-        const kBitmap *mask, const kTransform &transform = kTransform(),
+        const kBitmap &mask, const kTransform &transform = kTransform(),
         kExtendType xextend = kExtendType::Clamp, kExtendType yextend = kExtendType::Clamp
     );
 
-    void BeginClippedDrawing(const kPath *clip, const kTransform &transform = kTransform());
+    void BeginClippedDrawing(
+        const kPath &clip, const kTransform &transform = kTransform()
+    );
+
     void BeginClippedDrawing(const kRect &clip);
     void EndClippedDrawing();
 
@@ -658,6 +736,10 @@ class kBitmapCanvas : public kCanvas
 public:
     kBitmapCanvas(const kBitmap *target, const kRectInt *rect = nullptr);
     ~kBitmapCanvas();
+
+private:
+    kBitmapCanvas(const kBitmapCanvas &source);
+    kBitmapCanvas& operator=(const kBitmapCanvas &source);
 };
 ```
 
@@ -668,5 +750,9 @@ class kContextCanvas : public kCanvas
 public:
     kContextCanvas(kContext context, const kRectInt *rect = nullptr);
     ~kContextCanvas();
+
+private:
+    kContextCanvas(const kContextCanvas &source);
+    kContextCanvas& operator=(const kContextCanvas &source);
 };
 ```
