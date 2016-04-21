@@ -648,7 +648,11 @@ public:
     );
 
     void Ellipse(const kRect &rect, const kPen *pen, const kBrush *brush);
-    void Polygon(const kPoint *points, size_t count, const kPen *pen, const kBrush *brush);
+
+    void Polygon(
+        const kPoint *points, size_t count,
+        const kPen *pen, const kBrush *brush
+    );
 
     void PolygonBezier(
         const kPoint *points, size_t count,
