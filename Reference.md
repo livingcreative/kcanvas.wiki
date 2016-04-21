@@ -706,7 +706,8 @@ public:
 
     void BeginClippedDrawing(
         const kBitmap &mask, const kTransform &transform = kTransform(),
-        kExtendType xextend = kExtendType::Clamp, kExtendType yextend = kExtendType::Clamp
+        kExtendType xextend = kExtendType::Clamp,
+        kExtendType yextend = kExtendType::Clamp
     );
 
     void BeginClippedDrawing(
