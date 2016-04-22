@@ -414,7 +414,7 @@ Construct color from existing one with different alpha value.
 `kColor(uint8_t _r, uint8_t _g, uint8_t _b, uint8_t _a = 255)`   
 Construct color by specifying individual components values.
 
-'kColor inverse() const'   
+`kColor inverse() const`   
 Returns inverse color.
 
 `kColor fromHSL(int hue, int saturation, int lightness)`   
