@@ -1,5 +1,3 @@
-﻿# Usage examples
-
 Here are presented code snippets for different canvas API features. To use this code in your project just include canvas header `kcanvas/canvas.h` and instantiate `canvas` object. E.g. you can use `kContextCanvas` class to paint on your device context (such as `HDC` on Windows or `CGContextRef` on MacOS X).
 ```c++
 // DeviceContext is platform dependent context descriptor,
