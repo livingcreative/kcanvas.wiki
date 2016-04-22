@@ -390,25 +390,36 @@ struct kColor
     static const kColor Black;              	//	  0   0   0
 };
 ```
-`kColor` structure is used to specify RGBA color values with 8 bits per each color component. This is primary type for passing color information to kcanvas API.   
-**Fields**   
-'r' - red component value.   
-'g' - green component value.   
-'b' - blue component value.   
-'a' - alpha value.   
-**Built in constant values**   
+`kColor` structure is used to specify RGBA color values with 8 bits per each color component. This is primary type for passing color information to kcanvas API.
+
+**Fields**
+
+`r` - red component value.   
+`g` - green component value.   
+`b` - blue component value.   
+`a` - alpha value.
+
+**Built in constant values**
+
 There are several built-in named constant color values. These are standard CSS3 X11 colors.   
-**Methods**   
+
+**Methods**
+
 `kColor()`   
-Construct opaque black color (0, 0, 0, 255).   
+Construct opaque black color (0, 0, 0, 255).
+
 `kColor(const kColor source, uint8_t _a)`   
-Construct color from existing one with different alpha value.   
+Construct color from existing one with different alpha value.
+
 `kColor(uint8_t _r, uint8_t _g, uint8_t _b, uint8_t _a = 255)`   
-Construct color by specifying individual components values.   
+Construct color by specifying individual components values.
+
 'kColor inverse() const'   
-Returns inverse color.   
+Returns inverse color.
+
 `kColor fromHSL(int hue, int saturation, int lightness)`   
-Returns color baseed on `hue`, `saturation` and `lightness` values. Hue value should be in range 0 - 360. Saturation and lightness values should be in range 0 - 100.   
+Returns color baseed on `hue`, `saturation` and `lightness` values. Hue value should be in range 0 - 360. Saturation and lightness values should be in range 0 - 100.
+
 `kColor fromHSL(kScalar hue, kScalar saturation, kScalar lightness)`  
 Floating point version of previos `fromHSL` function. All values should be in range 0 - 1.
 
@@ -437,11 +448,15 @@ struct kGradientStop
     kGradientStop(const kColor _color, kScalar _position);
 };
 ```
-`kGradientStop` structure is used to specify gradient stop points for `kGradient` object.   
-**Fields**   
+`kGradientStop` structure is used to specify gradient stop points for `kGradient` object.
+
+**Fields**
+
 `color` - color value at given gradient stop position.   
-`position` - gradient stop position, must be within 0 - 1 range.   
-**Methods**   
+`position` - gradient stop position, must be within 0 - 1 range.
+
+**Methods**
+
 `kGradientStop(const kColor _color, kScalar _position)`   
 Construct gradient stop with specified values.
 
