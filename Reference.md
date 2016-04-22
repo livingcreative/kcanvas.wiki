@@ -72,7 +72,8 @@ enum class kStrokeStyle
 * `Dash` - stroke operation will use dash pattern (3, 1).
 * `DashDot` - stroke operation will use dash-dot pattern (3, 1, 1, 1).
 * `DashDotDot` - stroke operation will use dash-dot-dot pattern (3, 1, 1, 1, 1, 1).
-* `Custom` - stroke operation will use custom pattern.   
+* `Custom` - stroke operation will use custom pattern.
+
 Result of applying different stroke styles can be seen in [[stroke styles and pens example|examples#7-stroke-styles-and-pens]].
 
 ### kCapStyle
@@ -87,7 +88,8 @@ enum class kCapStyle
 `kCapStyle` enum defines cap style for line ends or dashes within line stroke pattern.   
 * `Flat` - flat cap.
 * `Square` - square cap.
-* `Round` - round cap.   
+* `Round` - round cap.
+
 Result of applying different cap styles can be seen in [[stroke styles and pens example|examples#7-stroke-styles-and-pens]].
 
 ### kLineJoin
@@ -102,7 +104,8 @@ enum class kLineJoin
 `kLineJoin` enum defines style of line join between multiple line segments.   
 * `Miter` - miter join.
 * `Bevel` - bevel join.
-* `Round` - round join.   
+* `Round` - round join.
+
 Result of applying different line joins can be seen in [[stroke styles and pens example|examples#7-stroke-styles-and-pens]].
 
 ### kBrushStyle
@@ -121,7 +124,8 @@ enum class kBrushStyle
 * `Solid` - fill operation will be performed using solid color.
 * `LinearGradient` - fill operation will be performed using linear gradient. Gradient colors are defined by `kGradient` object.
 * `RadialGradient` - fill operation will be performed using radial gradient. Gradient colors are defined by `kGradient` object.
-* `Bitmap` - fill operation will be performed using bitmap iamge (pattern).   
+* `Bitmap` - fill operation will be performed using bitmap iamge (pattern).
+
 Result of applying solid color brush can be seen in [[basic filled shapes example|examples#2-basic-filled-shapes]]. Result of applying different gradient brushes can be seen in [[gradients and gradient brushes example|examples#6-gradients-and-gradient-brushes]]. Result of applyign bitmap brush can be seen in [[bitmaps example|examples#5-bitmaps]].
 
 ### kFontStyle
@@ -140,7 +144,8 @@ struct kFontStyle
 * `Bold` - font will be **bold**.
 * `Italic` - font will be *italic*.
 * `Underline` - underlined font.
-* `Strikethrough` - striked out font.   
+* `Strikethrough` - striked out font.
+
 Result of applying different flags to font can be seen in [[text and fonts example|examples#3-text-and-fonts]].
 
 ### kTextOrigin
@@ -151,6 +156,9 @@ enum class kTextOrigin
     BaseLine = 1
 };
 ```
+`kTextOrigin` enum defines origin point for single line text output.   
+* `Top` - origin point treated as top (top-left corner of the first glyph will be located at origin).
+* `BaseLine` - origin point treated as point at font baseline.
 
 ### kBitmapFormat
 ```c++
@@ -160,6 +168,9 @@ enum class kBitmapFormat
     Mask8Bit                     = 2
 };
 ```
+`kBitmapFormat` enum defines format and color components layout for bitmap data.   
+* `Color32BitAlphaPremultiplied` - BGRA 32 bit color (8 bit per component) with colors premultiplied by alpha value.
+* `Mask8Bit` - single channel 8 bit mask (alpha channel only).
 
 ### kTextFlags
 ```c++
@@ -177,6 +188,14 @@ struct kTextFlags
     };
 };
 ```
+`kTextFlags` flags set defines possible flags for text measurement and output functions.   
+* `Multiline` - text might wrap to multiple lines. When this flag is not set text always treated as single line.
+* `IgnoreLineBreaks` - ignore line break sequences in text. This flag has effect only with multiline text, when it's set line breaks inside source string are ignored.
+* `MergeSpaces` - treat consecutive white space characters as single white space.
+* `UseTabs` - account for TAB (0x9) character and use tabulation. When this flag is not set TAB character treated as usual space character.
+* `StrictBounds` - indicates that bounds passed to text measurment functions are strict and can not be exceeded.
+* `ClipToBounds` - text measurement/output will be clipped to given bounds.
+* `Ellipses` - ellipses will be shown at the end of text if it doesn't fit into provided bounds.   
 
 ### kTextHorizontalAlignment
 ```c++
@@ -188,6 +207,11 @@ enum class kTextHorizontalAlignment
     Justify = 3
 };
 ```
+`kTextHorizontalAlignment` enum defines horizontal alignment for multiline text output.
+* `Left` - text will be aligned to left side of bounding rectangle.
+* `Center` - text will be centered inside bounding rectangle.
+* `Right` - text will be aligned to right side of bounding rectangle.
+* `Justify` - text will be aligned to both left and right sides of bounding rectangle. This type of alignment affects size of spaces between individual words.   
 
 ### kTextVerticalAlignment
 ```c++
@@ -198,8 +222,13 @@ enum class kTextVerticalAlignment
     Bottom = 2
 };
 ```
+`kTextVerticalAlignment` enum defines vertical alignment for multiline text output.
+* `Top` - text will be aligned to top side of bounding rectangle.
+* `Middle` - text will be vertically centered inside bounding rectangle.
+* `Bottom` - text will be aligned to bottom side of bounding rectangle.   
 
 ## Structures
+### kColor
 ```c++
 struct kColor
 {
@@ -361,6 +390,29 @@ struct kColor
     static const kColor Black;              	//	  0   0   0
 };
 ```
+`kColor` structure is used to specify RGBA color values with 8 bits per each color component. This is primary type for passing color information to kcanvas API.   
+**Fields**   
+'r' - red component value.   
+'g' - green component value.   
+'b' - blue component value.   
+'a' - alpha value.   
+**Built in constant values**   
+There are several built-in named constant color values. These are standard CSS3 X11 colors.   
+**Methods**   
+`kColor()`   
+Construct opaque black color (0, 0, 0, 255).   
+`kColor(const kColor source, uint8_t _a)`   
+Construct color from existing one with different alpha value.   
+`kColor(uint8_t _r, uint8_t _g, uint8_t _b, uint8_t _a = 255)`   
+Construct color by specifying individual components values.   
+'kColor inverse() const'   
+Returns inverse color.   
+`kColor fromHSL(int hue, int saturation, int lightness)`   
+Returns color baseed on `hue`, `saturation` and `lightness` values. Hue value should be in range 0 - 360. Saturation and lightness values should be in range 0 - 100.   
+`kColor fromHSL(kScalar hue, kScalar saturation, kScalar lightness)`  
+Floating point version of previos `fromHSL` function. All values should be in range 0 - 1.
+
+### kColorReal
 ```c++
 struct kColorReal
 {
@@ -373,16 +425,27 @@ struct kColorReal
     inline operator kColor() const;
 };
 ```
+`kColorReal` is a helper struct, it is used to specify RGBA color values with 32 bit float components in 0 - 1 range. Purpose of this structure is to make conversion between integer and float color representations easier.
+
+### kGradientStop
 ```c++
 struct kGradientStop
 {
     kColor color;
     kScalar position;
 
-    kGradientStop();
     kGradientStop(const kColor _color, kScalar _position);
 };
 ```
+`kGradientStop` structure is used to specify gradient stop points for `kGradient` object.   
+**Fields**   
+`color` - color value at given gradient stop position.   
+`position` - gradient stop position, must be within 0 - 1 range.   
+**Methods**   
+`kGradientStop(const kColor _color, kScalar _position)`   
+Construct gradient stop with specified values.
+
+### kFontMetrics
 ```c++
 struct kFontMetrics
 {
@@ -398,6 +461,8 @@ struct kFontMetrics
     kScalar xheight;
 };
 ```
+
+### kGlyphMetrics
 ```c++
 struct kGlyphMetrics
 {
@@ -406,6 +471,8 @@ struct kGlyphMetrics
     kScalar rightbearing;
 };
 ```
+
+### kTextPropertiesBase
 ```c++
 struct kTextPropertiesBase
 {
@@ -415,12 +482,16 @@ struct kTextPropertiesBase
     kScalar    defaulttabwidth;
 };
 ```
+
+### kTextSizeProperties
 ```c++
 struct kTextSizeProperties : public kTextPropertiesBase
 {
     kSize bounds;
 };
 ```
+
+### kTextOutProperties
 ```c++
 struct kTextOutProperties : public kTextPropertiesBase
 {
