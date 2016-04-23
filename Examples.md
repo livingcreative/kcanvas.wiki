@@ -159,13 +159,12 @@ canvas.Text(kPoint(320, 90), "Strikethrough", -1, strike, brush);
 kRect textrect(10, 80, 300, 260);
 canvas.Rectangle(textrect, &pen1, nullptr);
 
-kTextOutProperties op;
-op.flags =
+kTextOutProperties op = kTextOutProperties::construct(
     kTextFlags::IgnoreLineBreaks |
     kTextFlags::Multiline        |
     kTextFlags::MergeSpaces      |
-    kTextFlags::Ellipses;
-op.interval = 0;
+    kTextFlags::Ellipses
+);
 canvas.Text(textrect, text3, -1, bigfont, brush, &op);
 ```
 Result:  
