@@ -825,7 +825,7 @@ protected:
 class kBitmapCanvas : public kCanvas
 {
 public:
-    kBitmapCanvas(const kBitmap *target, const kRectInt *rect = nullptr);
+    kBitmapCanvas(const kBitmap &target, const kRectInt *rect = nullptr);
     ~kBitmapCanvas();
 
 private:
