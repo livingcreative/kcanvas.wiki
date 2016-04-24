@@ -486,8 +486,8 @@ kPen penmiter(kColor(36, 92, 196), 10, miter);
 canvas.PolyLine(linepoints, 4, penmiter);
 
 
-t.translateby(60, 0);
-canvas.SetTransform(t);
+kTransform t = kTransform::construct::translate(60, 0);
+canvas.PushTransform(t);
 
 canvas.Text(kPoint(10, 200), "Bevel", -1, font, black);
 
@@ -504,6 +504,8 @@ canvas.Text(kPoint(10, 200), "Round", -1, font, black);
 kStroke round(kStrokeStyle::Solid, kLineJoin::Round);
 kPen penround(kColor(36, 92, 196), 10, round);
 canvas.PolyLine(linepoints, 4, penround);
+
+canvas.PopTransform();
 ```
 Result:  
 ![Line joins](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/joins.png)   
