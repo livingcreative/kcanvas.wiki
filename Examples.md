@@ -541,20 +541,15 @@ canvas.EndClippedDrawing();
 ```
 Result:  
 ![Clipping](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/clipping.png)   
-Painting can be masked with mask bitmap. Following example shows how to use mask bitmap to mask out unwanted areas of painting.
+Painting can be masked with mask bitmap. Following example shows how to use mask bitmap to mask out unwanted areas of painting. This example assumes that `mask` is a valid pointer to `kBitmap` instance with valid monochrome image.
 ```c++
 kPen pen(kColor(255, 127, 39), 4);
 kBrush brush(kColor(255, 201, 14));
 
-kBitmap mask(width, height, kBitmapFormat::Mask8Bit);
-// load image data here with your preffered way into memory pointed to by
-// "data" pointer and pass amount of bytes per row in "pitch" variable
-mask.Update(nullptr, format, pitch, data);
-
 kTransform tfm;
 tfm.scale(0.5f, 0.5f);
 tfm.translateby(-25, 15);
-canvas.BeginClippedDrawing(mask, tfm, kExtendType::Wrap, kExtendType::Wrap);
+canvas.BeginClippedDrawing(*mask, tfm, kExtendType::Wrap, kExtendType::Wrap);
 
 canvas.Rectangle(kRect(10, 25, 50, 65), &pen, &brush);
 canvas.RoundedRectangle(kRect(60, 25, 100, 65), kSize(5, 5), &pen, &brush);
