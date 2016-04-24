@@ -422,7 +422,7 @@ for (int n = 0; n < 5; ++n) {
 
 kStroke flat(kStrokeStyle::Solid, kLineJoin::Miter);
 kPen pen0(kColor(36, 196, 92), 10, flat);
-canvas.Line(kPoint(10, y), kPoint(110, y), &pen0);
+canvas.Line(kPoint(10, y), kPoint(110, y), pen0);
 y += 15;
 
 kStroke square(
