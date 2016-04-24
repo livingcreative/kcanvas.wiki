@@ -520,16 +520,14 @@ All painting operations can be clipped or masked. Clipping is a restriction of p
 ```c++
 kPen pen(kColor(63, 72, 204), 4);
 kBrush brush(kColor(130, 218, 255));
-kFont font("Tahoma", 12);
+kFont font("Tahoma", 30, kFontStyle::Bold);
 
 kPath textpath;
 textpath.MoveTo(kPoint(10, 20));
 textpath.Text("Text clip path", -1, font);
 textpath.Commit();
 
-kTransform tfm;
-tfm.translateby(-15, 0);
-canvas.BeginClippedDrawing(textpath, tfm);
+canvas.BeginClippedDrawing(textpath, kTransform::construct::translate(-15, 0));
 
 canvas.Rectangle(kRect(10, 25, 50, 65), &pen, &brush);
 canvas.RoundedRectangle(kRect(60, 25, 100, 65), kSize(5, 5), &pen, &brush);
