@@ -249,15 +249,15 @@ kBitmap bitmap(width, height, kBitmapFormat::Color32BitAlphaPremultiplied);
 // "data" pointer and pass amount of bytes per row in "pitch" variable
 bitmap.Update(nullptr, format, pitch, data);
 ```
-Whole or any part of bitmap can be painted to canvas. Bitmap can be scaled or modulated by additional opacity value.
+Whole or any part of bitmap can be painted to canvas. Bitmap can be scaled or modulated by additional opacity value. Following example assumes that `bitmap` is a valid pointer to `kBitmap` instance with valid color image.
 ```c++
 // paint whole bitmap at (10, 10) with 0.75 opacity
-canvas.DrawBitmap(bitmap, kPoint(10, 10), 0.75f);
+canvas.DrawBitmap(*bitmap, kPoint(10, 10), 0.75f);
 // paint part of the bitmap
-canvas.DrawBitmap(bitmap, kPoint(50, 40), kPoint(40, 30), kSize(80));
+canvas.DrawBitmap(*bitmap, kPoint(50, 40), kPoint(40, 30), kSize(80));
 // paint scaled part of the bitmap
 canvas.DrawBitmap(
-    bitmap,
+    *bitmap,
     kPoint(270, 10), kSize(256),
     kPoint(40, 30), kSize(80)
 );
@@ -265,13 +265,14 @@ canvas.DrawBitmap(
 Result:  
 ![Bitmaps](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/bitmaps.png)   
 Bitmap can be used to store only opacity data (alpha value) without color information. This type of bitmap can be used as a mask to mask out unwanted areas of painting. To create mask bitmap just use `kBitmapFormat::Mask8Bit` bitmap format.
-Mask bitmap can be used to fill canvas with `kBrush` object. Parts outside the mask bitmap won't be painted.
 ```c++
 kBitmap mask(width, height, kBitmapFormat::Mask8Bit);
 // load image data here with your preffered way into memory pointed to by
 // "data" pointer and pass amount of bytes per row in "pitch" variable
 mask.Update(nullptr, format, pitch, data);
-
+```
+Mask bitmap can be used to fill canvas with `kBrush` object. Parts outside the mask bitmap won't be painted. Following example assumes that `mask` is a valid pointer to `kBitmap` instance with valid monochrome image.
+```c++
 kGradient gradient0(kColor(255, 177, 125), kColor(237, 28, 36));
 kGradient gradient1(kColor(130, 218, 255), kColor(63, 72, 204));
 kBrush fill0(kPoint(10, 10), kPoint(230, 410), gradient0);
@@ -279,7 +280,7 @@ kBrush fill1(kPoint(10, 10), kPoint(230, 245), gradient1);
 
 for (int n = 0; n < 5; ++n) {
     canvas.DrawMask(
-        mask, n & 1 ? fill0 : fill1,
+        *mask, n & 1 ? fill0 : fill1,
         kPoint(kScalar(n * 30) + 10, 10), kSize(kScalar(n * 10) + 50),
         kPoint(), mask.size()
     );
