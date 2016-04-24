@@ -282,7 +282,7 @@ for (int n = 0; n < 5; ++n) {
     canvas.DrawMask(
         *mask, n & 1 ? fill0 : fill1,
         kPoint(kScalar(n * 30) + 10, 10), kSize(kScalar(n * 10) + 50),
-        kPoint(), mask.size()
+        kPoint(), mask->size()
     );
 }
 ```
