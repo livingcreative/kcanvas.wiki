@@ -55,8 +55,10 @@ canvas.PolyBezier(linepointsbezier, 10, pen);
 ```
 Result:  
 ![Basic shapes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/basicshapes.png)   
-Full example source:  
-[Basic shapes example source](https://github.com/livingcreative/kcanvas/blob/master/examples/01basicshapes.cpp)
+   
+**Full example source**   
+[Basic shapes example source](https://github.com/livingcreative/kcanvas/blob/master/examples/01basicshapes.cpp)   
+   
 **Reference**
 * [[kPen|Reference#kpen]]
 * [[kCanvas|Reference#kcanvas]]
@@ -102,6 +104,10 @@ canvas.PolygonBezier(pointsbezier, 12, &pen, &brush);
 ```
 Result:  
 ![Basic filled shapes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/basicfilledshapes.png)   
+   
+**Full example source**   
+[Basic filled shapes example source](https://github.com/livingcreative/kcanvas/blob/master/examples/02basicfilledshapes.cpp)   
+   
 **Reference**
 * [[kPen|Reference#kpen]]
 * [[kBrush|Reference#kbrush]]
@@ -171,6 +177,10 @@ canvas.Text(textrect, text3, -1, bigfont, brush, &op);
 ```
 Result:  
 ![Text and fonts](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/text.png)   
+   
+**Full example source**   
+[Text and fonts example source](https://github.com/livingcreative/kcanvas/blob/master/examples/03textandfonts.cpp)   
+   
 **Reference**
 * [[kFont|Reference#kfont]]
 * [[kBrush|Reference#kbrush]]
@@ -234,6 +244,10 @@ canvas.DrawPath(path, &pen, &brush);
 ```
 Result:  
 ![Paths](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/path.png)   
+   
+**Full example source**   
+[Paths example source](https://github.com/livingcreative/kcanvas/blob/master/examples/04paths.cpp)   
+   
 **Reference**
 * [[kPath|Reference#kpath]]
 * [[kPen|Reference#kpen]]
@@ -298,6 +312,10 @@ canvas.Ellipse(kRect(120, 25, 210, 115), nullptr, &brush);
 ```
 Result:  
 ![Bitmap brush](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/bitmapbrush.png)   
+   
+**Full example source**   
+[Bitmaps example source](https://github.com/livingcreative/kcanvas/blob/master/examples/05bitmaps.cpp)   
+   
 **Reference**
 * [[kBitmap|Reference#kbitmap]]
 * [[kBrush|Reference#kbrush]]
@@ -354,6 +372,10 @@ canvas.Rectangle(kRect(400, 25, 590, 65), nullptr, &linear2);
 ```
 Result:  
 ![Gradients and gradient brushes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/gradients.png)   
+   
+**Full example source**   
+[Gradients example source](https://github.com/livingcreative/kcanvas/blob/master/examples/06gradients.cpp)   
+   
 **Reference**
 * [[kGradient|Reference#kgradient]]
 * [[kBrush|Reference#kbrush]]
@@ -507,6 +529,10 @@ canvas.PopTransform();
 ```
 Result:  
 ![Line joins](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/joins.png)   
+   
+**Full example source**   
+[Stroke styles example source](https://github.com/livingcreative/kcanvas/blob/master/examples/07strokestyles.cpp)   
+   
 **Reference**
 * [[kStroke|Reference#kstroke]]
 * [[kPen|Reference#kpen]]
@@ -569,6 +595,10 @@ canvas.EndClippedDrawing();
 ```
 Result:  
 ![Masking](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/masking.png)   
+   
+**Full example source**   
+[Clipping and masking example source](https://github.com/livingcreative/kcanvas/blob/master/examples/08clippingandmasking.cpp)   
+   
 **Reference**
 * [[kPath|Reference#kpath]]
 * [[kBitmap|Reference#kbitmap]]
