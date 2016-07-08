@@ -476,6 +476,22 @@ struct kFontMetrics
     kScalar xheight;
 };
 ```
+`kFontMetrics` structure is used to retrieve information about different font metrics.
+
+**Fields**
+
+`ascent` - font size above base line.   
+`descent` - font size below base line.   
+`height` - total font height (equals to ascent + descent).   
+`linegap` - extra distance between lines of text (usually this is 0).   
+`underlinepos` - line position for underlined text.   
+`underlinewidth` - width of underline line.   
+`strikethroughpos` - position of strikethrough line for strikethough text.   
+`strikethroughwidth` - width of strikethrough line.   
+`capheight` - height of typical capital letter above base line (H for example).   
+`xheight` - height of typical lowercase letter above base line (x for example).   
+
+![Font metrics](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/textmetrics.png)
 
 ### kGlyphMetrics
 ```c++
@@ -486,6 +502,15 @@ struct kGlyphMetrics
     kScalar rightbearing;
 };
 ```
+`kGlyphMetrics` structure is used to retrieve information about single glyph metrics.
+
+**Fields**
+
+`leftbearing` - distance from origin to left side of glyph's black box.   
+`advance` - distance from current origin to next glyph's origin.   
+`rightbearing` - distance from next glyph's origin to right side of current glyph's black box.   
+
+![Glyph metrics](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/glyphmetrics.png)
 
 ### kTextPropertiesBase
 ```c++
@@ -497,6 +522,14 @@ struct kTextPropertiesBase
     kScalar    defaulttabwidth;
 };
 ```
+`kTextPropertiesBase` structure holds common parameters for text measurement and rendering.
+
+**Fields**
+
+`flags` - set of `kTextFlags`.   
+`interval` - additional distance between lines of text (applies to multiline text rendering/measurement).   
+`indent` - paragraph indentation.   
+`defaulttabwidth` - default tabulation width (applies for text with TAB characters).   
 
 ### kTextSizeProperties
 ```c++
@@ -505,6 +538,11 @@ struct kTextSizeProperties : public kTextPropertiesBase
     kSize bounds;
 };
 ```
+`kTextSizeProperties` structure holds parameters for text measurement. It extends `kTextPropertiesBase` structure.
+
+**Fields**
+
+`bounds` - requested dimensions for measured text.   
 
 ### kTextOutProperties
 ```c++
@@ -514,6 +552,12 @@ struct kTextOutProperties : public kTextPropertiesBase
     kTextVerticalAlignment   vertalign;
 };
 ```
+`kTextOutProperties` structure holds parameters for paragrpah-like text rendering. It extends `kTextPropertiesBase` structure.
+
+**Fields**
+
+`horzalign` - text horizontal alignment.   
+`vertalign` - text vertical alignment.
 
 # Public API classes
 
