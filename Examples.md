@@ -56,7 +56,7 @@ canvas.PolyBezier(linepointsbezier, 10, pen);
 Result:  
 ![Basic shapes](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/basicshapes.png)   
 Full example source:  
-![Basic shapes example source](https://github.com/livingcreative/kcanvas/blob/master/examples/01basicshapes.cpp)
+[Basic shapes example source](https://github.com/livingcreative/kcanvas/blob/master/examples/01basicshapes.cpp)
 **Reference**
 * [[kPen|Reference#kpen]]
 * [[kCanvas|Reference#kcanvas]]
