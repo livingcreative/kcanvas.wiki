@@ -23,7 +23,7 @@ All canvas API declarations are wrapped into `k_canvas` namespace.
 
 ## Primitive types
 
-These types defines most basic types with which API operates. By default most of the types are derivatives from `c_util` and `c_geometry` types.
+These types defines most basic types with which API operates. By default most of types are derivatives from `c_util` and `c_geometry` types.
 ```c++
 typedef float kScalar;
 typedef c_util::pointT<kScalar> kPoint;
@@ -394,10 +394,10 @@ struct kColor
 
 **Fields**
 
-`r` - red component value.   
-`g` - green component value.   
-`b` - blue component value.   
-`a` - alpha value.
+* `r` - red component value.   
+* `g` - green component value.   
+* `b` - blue component value.   
+* `a` - alpha value.
 
 **Built in constant values**
 
@@ -405,22 +405,34 @@ There are several built-in named constant color values. These are standard CSS3 
 
 **Methods**
 
-`kColor()`   
+```c++
+kColor()
+```
 Construct opaque black color (0, 0, 0, 255).
 
-`kColor(const kColor source, uint8_t _a)`   
+```c++
+kColor(const kColor source, uint8_t _a)
+```
 Construct color from existing one with different alpha value.
 
-`kColor(uint8_t _r, uint8_t _g, uint8_t _b, uint8_t _a = 255)`   
-Construct color by specifying individual components values.
+```c++
+kColor(uint8_t _r, uint8_t _g, uint8_t _b, uint8_t _a = 255)
+```
+Construct color by specifying individual components values as `_r`, `_g`, `_b` and `_a` parameters.
 
-`kColor inverse() const`   
+```c++
+kColor inverse() const
+```
 Returns inverse color.
 
-`kColor fromHSL(int hue, int saturation, int lightness)`   
+```c++
+kColor fromHSL(int hue, int saturation, int lightness)
+```
 Returns color baseed on `hue`, `saturation` and `lightness` values. Hue value should be in range 0 - 360. Saturation and lightness values should be in range 0 - 100.
 
-`kColor fromHSL(kScalar hue, kScalar saturation, kScalar lightness)`  
+```c++
+kColor fromHSL(kScalar hue, kScalar saturation, kScalar lightness)
+```
 Floating point version of previos `fromHSL` function. All values should be in range 0 - 1.
 
 ### kColorReal
@@ -452,12 +464,14 @@ struct kGradientStop
 
 **Fields**
 
-`color` - color value at given gradient stop position.   
-`position` - gradient stop position, must be within 0 - 1 range.
+* `color` - color value at given gradient stop position.   
+* `position` - gradient stop position, must be within 0 - 1 range.
 
 **Methods**
 
-`kGradientStop(const kColor _color, kScalar _position)`   
+```c++
+kGradientStop(const kColor _color, kScalar _position)
+```
 Construct gradient stop with specified values.
 
 ### kFontMetrics
@@ -480,16 +494,16 @@ struct kFontMetrics
 
 **Fields**
 
-`ascent` - font size above base line.   
-`descent` - font size below base line.   
-`height` - total font height (equals to ascent + descent).   
-`linegap` - extra distance between lines of text (usually this is 0).   
-`underlinepos` - line position for underlined text.   
-`underlinewidth` - width of underline line.   
-`strikethroughpos` - position of strikethrough line for strikethough text.   
-`strikethroughwidth` - width of strikethrough line.   
-`capheight` - height of typical capital letter above base line (H for example).   
-`xheight` - height of typical lowercase letter above base line (x for example).   
+* `ascent` - font size above base line.   
+* `descent` - font size below base line.   
+* `height` - total font height (equals to ascent + descent).   
+* `linegap` - extra distance between lines of text (usually this is 0).   
+* `underlinepos` - line position for underlined text.   
+* `underlinewidth` - width of underline line.   
+* `strikethroughpos` - position of strikethrough line for strikethough text.   
+* `strikethroughwidth` - width of strikethrough line.   
+* `capheight` - height of typical capital letter above base line (H for example).   
+* `xheight` - height of typical lowercase letter above base line (x for example).   
 
 ![Font metrics](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/textmetrics.png)
 
@@ -506,9 +520,9 @@ struct kGlyphMetrics
 
 **Fields**
 
-`leftbearing` - distance from origin to left side of glyph's black box.   
-`advance` - distance from current origin to next glyph's origin.   
-`rightbearing` - distance from next glyph's origin to right side of current glyph's black box.   
+* `leftbearing` - distance from origin to left side of glyph's black box.   
+* `advance` - distance from current origin to next glyph's origin.   
+* `rightbearing` - distance from next glyph's origin to right side of current glyph's black box.   
 
 ![Glyph metrics](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/glyphmetrics.png)
 
@@ -526,10 +540,10 @@ struct kTextPropertiesBase
 
 **Fields**
 
-`flags` - set of `kTextFlags`.   
-`interval` - additional distance between lines of text (applies to multiline text rendering/measurement).   
-`indent` - paragraph indentation.   
-`defaulttabwidth` - default tabulation width (applies for text with TAB characters).   
+* `flags` - set of `kTextFlags`.   
+* `interval` - additional distance between lines of text (applies to multiline text rendering/measurement).   
+* `indent` - paragraph indentation.   
+* `defaulttabwidth` - default tabulation width (applies for text with TAB characters).   
 
 ### kTextSizeProperties
 ```c++
@@ -542,7 +556,7 @@ struct kTextSizeProperties : public kTextPropertiesBase
 
 **Fields**
 
-`bounds` - requested dimensions for measured text.   
+* `bounds` - requested dimensions for measured text.   
 
 ### kTextOutProperties
 ```c++
@@ -556,8 +570,8 @@ struct kTextOutProperties : public kTextPropertiesBase
 
 **Fields**
 
-`horzalign` - text horizontal alignment.   
-`vertalign` - text vertical alignment.
+* `horzalign` - text horizontal alignment.   
+* `vertalign` - text vertical alignment.
 
 # Public API classes
 
@@ -588,6 +602,41 @@ public:
     kStroke& operator=(const kStroke &source);
 };
 ```
+`kStroke` is a shareable resource object which holds properties for stroke paint operation. It's used as a source for `kPen` objects (which fully define line painting style).   
+
+**Methods**
+
+```c++
+kStroke(kStrokeStyle style, kScalar dashoffset, const kScalar *strokes, size_t count)
+```
+Construct `kStroke` object with given stroke style and dash offset.   
+`style` - defines stroke style.   
+`dashoffset` - defines dash offset value for dash patterns.   
+`strokes` - pointer to array of `kScalar` values which define custom stroke style.   
+`count` - number of elements in the `strokes` array.   
+
+`strokes` and `count` parameters are ignored for stroke styles other than `Custom`. For `Custom` stroke style these parameters must be valid.  
+
+Line join style is set to `Miter`. line start cap, end cap and dash cap styles are set to `Flat`.   
+
+```c++
+kStroke(
+    kStrokeStyle style, kLineJoin join,
+    kCapStyle startcap, kCapStyle endcap, kCapStyle dashcap,
+    kScalar dashoffset, const kScalar *strokes, size_t count
+)
+```
+Construct `kStroke` object with every parameter specified.   
+`style` - defines stroke style.   
+`join` - defines line join style.   
+`startcap` - defines style for line starting cap.   
+`endcap` - defines style for line ending cap.   
+`dashcap` - defines style for dash caps (caps at the endings of individual stroke segments).   
+`dashoffset` - defines dash offset value for dash patterns.   
+`strokes` - pointer to array of `kScalar` values which define custom stroke style.   
+`count` - number of elements in the `strokes` array.
+
+`strokes` and `count` parameters are ignored for stroke styles other than `Custom`. For `Custom` stroke style these parameters must be valid.  
 
 ## kGradient
 ```c++
@@ -611,6 +660,26 @@ private:
     kGradient& operator=(const kGradient &source);
 };
 ```
+`kGradient` is a unique resource object which defines linear gradient.   
+
+**Methods**
+
+```c++
+kGradient(const kColor start, const kColor end, kExtendType extend)
+```
+Construct simple gradient with two colors at 0.0 and 1.0 stops.   
+`start` - color at 0.0 stop.   
+`end` - color at 1.0 stop.   
+`extend` - gradient extend type.
+
+```c++
+kGradient(const kGradientStop *stops, size_t count, kExtendType extend)
+```
+Construct gradient with multiple stops.   
+`stops` - pointer to array of `kGradientStop` values.   
+`count` - number of elements in `stops` array.   
+`extend` - gradient extend type.   
+After object construction `stops` array can be safely deleted.
 
 ## kPen
 ```c++
