@@ -915,6 +915,7 @@ void ArcTo(const kRect &rect, kScalar start, kScalar end)
 ```
 Adds arc segment to current shape. This command continues current shape. Current position is moved to arc ending point. This is a shape definition method, allowed only in construction state.   
 > Parameters to this command are subject to change. Currently they are inconsistent with "current position" notation.   
+
 `rect` - arc ellipse bounding rectangle.   
 `start` - arc starting angle in degrees.   
 `end` - arc ending angle in degrees.
