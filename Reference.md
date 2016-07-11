@@ -734,7 +734,7 @@ Construct pen object based on existing `kStroke` object and implicitly created s
 `width` - line width.  
 `stroke` - stroke object which completely defines line stroke style.   
 
-```c+++
+```c++
 kPen(const kBrush &brush, kScalar width, const kStroke &stroke)
 ```
 Construct pen object based on existing `kBrush` and `kStroke` objects.   
@@ -764,6 +764,48 @@ public:
     kBrush& operator=(const kBrush &source);
 };
 ```
+`kBrush` is a shareable resource object. It completely defines fill style and color for lines (when used with `kPen`) and closed shapes (when used as source for any shape fill method). Brush object has its style property of type `kBrushStyle`. This property is implicitly set by appropriate brush constructor. Brush object manages references to internal gradient and bitmap resources. After brush object construction gradient or bitmap object used to create a brush can be safely deleted if they are no longer needed as separate entities.   
+
+**Methods**
+
+```c++
+kBrush()
+```
+Construct "clear" brush (brush style is set to `kBrushStyle::Clear`). Use this kind of brush object to disable fill.
+
+```c++
+kBrush(const kColor color)
+```
+Construct solid brush with given color (brush style is set to `kBrushStyle::Solid`).   
+`color` - color which will be used for solid fill.   
+
+```c++
+kBrush(const kPoint &start, const kPoint &end, const kGradient &gradient)
+```
+Construct linear gradient brush (brush style is set to `kBrushStyle::LinearGradient`).   
+`start` - starting point for a gradient line (here will be color placed at 0.0 gradient stop).   
+`end` - ending point for a gradient line (here will be color placed at 1.0 gradient stop).   
+`gradient` - `kGradient` object which defines gradient colors.
+
+```c++
+kBrush(
+    const kPoint &center, const kPoint &offset, const kSize &radius,
+    const kGradient &gradient
+)
+```
+Construct radial gradient brush (brush style is set to `kBrushStyle::RadialGradient`).   
+`center` - center point of gradient enclosing ellipse.   
+`offset` - offset of actual gradient center where color at 0.0 stop location will be placed.   
+`radius` - enclosing ellipse radiuses.   
+`gradient` - `kGradient` object which defines gradient colors.
+
+```c++
+kBrush(kExtendType xextend, kExtendType yextend, const kBitmap &bitmap)
+```
+Construct bitmap (texture) brush (brush style is set to `kBrushStyle::Bitmap`).   
+`xextend` - extend along x bitmap axis.   
+`yextend` - extend along y bitmap axis.   
+`bitmap` - `kBitmap` object which defines fill pattern (texture).
 
 ## kFont
 ```c++
