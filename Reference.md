@@ -821,6 +821,23 @@ public:
     kFont& operator=(const kFont &source);
 };
 ```
+`kFont` is a shareable resource object. It defines font properties for text rendering.   
+
+**Methods**
+
+```c++
+kFont()
+```
+Construct font object with system's default font and default properties. Resulting font face name, style and size are implementation dependent and even may not correspond to system settings.
+> This behaviour is subject to change
+
+```c++
+kFont(const char *facename, kScalar size, uint32_t style)
+```
+Construct font object with given face name, size and style. Depending on implementation system's font mapper can be used to match font names for non existent fonts.   
+`facename` - font face name.   
+`size` - font size in points (1/72 inch).   
+`style` - combination of `kFontStyle` flags.   
 
 ## kPath
 ```c++
