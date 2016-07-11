@@ -702,6 +702,45 @@ public:
     kPen& operator=(const kPen &source);
 };
 ```
+`kPen` is a shareable resource object. It completely defines line painting style: its width, stroke style (via `kStroke` object) and paint appearance (via `kBrush` object). `kPen` ties together `kStroke` and `kBrush` objects, pen object manages references to internal stroke and brush resources. After pen object construction stroke and brush objects used to create a pen can be safely deleted if they are no longer needed as separate entities.   
+
+**Methods**
+
+```c++
+kPen()
+```
+Construct "clear" pen with implicitly created stroke object with `kStrokeStyle::Clear` style. Use this kind of pen object to disable line painting.
+
+```c++
+kPen(
+    const kColor color, kScalar width, kStrokeStyle style,
+    const kScalar *strokes, size_t count
+)
+```
+Construct pen object with implicitly created stroke object with given style and solid brush with given color.   
+`color` - color for implicitly created solid brush object. This will be the line color.   
+`width` - line width.   
+`style` - stroke style for implicitly created stroke object. This will be the line stroke style.   
+`strokes` - pointer to array of `kScalar` values which define custom stroke style.   
+`count` - number of elements in the `strokes` array.
+
+`strokes` and `count` parameters are ignored for stroke styles other than `Custom`. For `Custom` stroke style these parameters must be valid.
+
+```c++
+kPen(const kColor color, kScalar width, const kStroke &stroke)
+```
+Construct pen object based on existing `kStroke` object and implicitly created solid brush with given color.   
+`color` - color for implicitly created solid brush object. This will be the line color.   
+`width` - line width.  
+`stroke` - stroke object which completely defines line stroke style.   
+
+```c+++
+kPen(const kBrush &brush, kScalar width, const kStroke &stroke)
+```
+Construct pen object based on existing `kBrush` and `kStroke` objects.   
+`brush` - brush object which completely defines line paint style.   
+`width` - line width.   
+`stroke` - stroke object which completely defines line stroke style.
 
 ## kBrush
 ```c++
