@@ -660,7 +660,7 @@ private:
     kGradient& operator=(const kGradient &source);
 };
 ```
-`kGradient` is a unique resource object which defines linear gradient.   
+`kGradient` is a unique resource object which defines gradient colors at certain positions.   
 
 **Methods**
 
@@ -870,6 +870,93 @@ private:
     kPath& operator=(const kPath &source);
 };
 ```
+`kPath` is a unique resource object. It defines arbitrary shape of any complexity. Path object does not store any "style" information for shape stroking or filling.   
+
+**Operation**
+
+Path object can be in two states: construction state and commited state. While path is in construction state it allows to use shape definition methods. When desired shape has been defined path should be transferred to commited state by issuing `Commit` command. Commited path can not be modified. Only commited path can be used as a source shape for painting, clipping or other operations.   
+
+**Methods**
+
+```c++
+kPath()
+```
+Construct empty path object in construction state. After construction path object is ready to accept shape definition commands.   
+
+```c++
+kPath(const kPath &source, const kTransform &transform)
+```
+Construct transformed copy of a given path. After copy construction path object remains in commited state. Only commited path source objects are accepted.   
+`source` - source path object, should be in commited state.   
+`transform` - transformation matrix by which all source path vertices will be transformed.   
+
+```c++
+void MoveTo(const kPoint &point)
+```
+Moves current position to given point. This command starts new shape without closing any previously defined shape. This is a shape definition method, allowed only in construction state.   
+`point` - new location for current position.
+
+```c++
+void LineTo(const kPoint &point)
+```
+Adds straight line segment from current position to given point and moves current position to that point. This command continues current shape. This is a shape definition method, allowed only in construction state.   
+`point` - line ending point.
+
+```c++
+void BezierTo(const kPoint &p1, const kPoint &p2, const kPoint &p3)
+```
+Adds cubic bezier line segment to current shape starting with current position. This command continues current shape. This is a shape definition method, allowed only in construction state.   
+`p1` - first control point.   
+`p2` - second control point.   
+`p3` - line ending point. Becomes new current position.
+
+```c++
+void ArcTo(const kRect &rect, kScalar start, kScalar end)
+```
+Adds arc segment to current shape. This command continues current shape. Current position is moved to arc ending point. This is a shape definition method, allowed only in construction state.   
+> Parameters to this command are subject to change. Currently they are inconsistent with "current position" notation.   
+`rect` - arc ellipse bounding rectangle.   
+`start` - arc starting angle in degrees.   
+`end` - arc ending angle in degrees.
+
+```c++
+void PolyLineTo(const kPoint *points, size_t count)
+```
+Adds multiple straight line segments connected together from current position and moves current position to last given point. This command continues current shape. This is a shape definition method, allowed only in construction state.   
+`points` - pointer to `kPoint` array.   
+`count` - number of points in `points` array.
+
+```c++
+void PolyBezierTo(const kPoint *points, size_t count)
+```
+Adds multiple cubic bezier line segments connected together starting at current position and moves current position to last given point. This command continues current shape. This is a shape definition method, allowed only in construction state.   
+`points` - pointer to `kPoint` array. Every three points defines one segment treating previous point as a first point of new segment.   
+`count` - number of points in `points` array, should be multiple of 3.
+
+```c++
+void Text(const char *text, int count, const kFont &font, kTextOrigin origin)
+```
+Adds text shape to a path originating at current position. This command starts new shape without closing any previously defined shape. This is a shape definition method, allowed only in construction state.   
+`text` - pointer to character string.   
+`count` - number of bytes in a string, set to -1 if `text` string is null terminated string.   
+`font` - font with which glyphs shapes will be defined.   
+`origin` - text shape origin relative to current position.
+
+```c++
+void Close()
+```
+Close current shape (by optionally adding closing straight line segment to shape starting point from current position). New shape starts after this command execution with current position set to current shape starting point. This is a shape definition method, allowed only in construction state.
+
+```c++
+void Clear()
+```
+Clear current path and reset it back to construction state. This command has effect only on commited path.
+> This method is subject to change or even might be removed
+
+```c++
+void Commit()
+```
+Commit path construction and transfer it to commited state. After commitment path can not be modified and can be used as a source for painting commands.
 
 ## kBitmap
 ```c++
