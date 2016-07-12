@@ -1032,6 +1032,44 @@ private:
     kTextService& operator=(const kTextService &source);
 };
 ```
+`kTextService` class defines methods for font and text measurement. If you need to get font metrics or measure text without having any target for canvas instantiation you can use `kTextService` object.
+
+**Methods**
+
+```c++
+void GetFontMetrics(const kFont &font, kFontMetrics &metrics)
+```
+Retrieve font metrics.   
+`font` - font resource object.   
+`metrics` - `kFontMetrics` structure which will receive metrics data.
+
+```c++
+void GetGlyphMetrics(
+    const kFont &font, size_t first, size_t last,
+    kGlyphMetrics *metrics
+)
+```
+Retrieve individual glyphs metrics.   
+`font` - font resource object.   
+`first` - first glyph code in range.   
+`last` - last glyph code in range (inclusive).   
+`metrics` - pointer to array of `kGlyphMetrics` structures.   
+Array pointed to by `metrics` should at least have space for (last - first) + 1 structures.
+
+```c++
+kSize TextSize(
+    const char *text, int count, const kFont &font,
+    const kTextSizeProperties *properties, kRect *bounds
+)
+```
+Measure string of text.   
+`text` - pointer to text string.   
+`count` - number of bytes in a string, set to -1 if `text` string is null terminated string.   
+`font` - font resource object.   
+`properties` - optional text properties structure with additional measurement properties.   
+`bounds` - optional rectangle which receives calculated text bounds.   
+Returns size of measured text with respect to given properties.   
+If `properties` is not passed text is measured as single line text with 0 identation and line breaks ignore.
 
 ## kCanvas
 ```c++
