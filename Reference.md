@@ -638,6 +638,10 @@ Construct `kStroke` object with every parameter specified.
 
 `strokes` and `count` parameters are ignored for stroke styles other than `Custom`. For `Custom` stroke style these parameters must be valid.  
 
+**Examples**
+
+Basic usage of `kStroke` object can be seen in [[stroke styles and pens example|examples#7-stroke-styles-and-pens]].
+
 ## kGradient
 ```c++
 class kGradient
@@ -680,6 +684,10 @@ Construct gradient with multiple stops.
 `count` - number of elements in `stops` array.   
 `extend` - gradient extend type.   
 After object construction `stops` array can be safely deleted.
+
+**Examples**
+
+Basic usage of `kGradient` object can be seen in [[gradients and gradient brushes example|examples#6-gradients-and-gradient-brushes]].
 
 ## kPen
 ```c++
@@ -741,6 +749,11 @@ Construct pen object based on existing `kBrush` and `kStroke` objects.
 `brush` - brush object which completely defines line paint style.   
 `width` - line width.   
 `stroke` - stroke object which completely defines line stroke style.
+
+**Examples**
+
+Basic pen usage with shapes shown in [[basic shapes example|examples#1-basic-shapes]].   
+Some advanced pen usage shown in [[stroke styles and pens example|examples#7-stroke-styles-and-pens]].
 
 ## kBrush
 ```c++
@@ -807,6 +820,12 @@ Construct bitmap (texture) brush (brush style is set to `kBrushStyle::Bitmap`).
 `yextend` - extend along y bitmap axis.   
 `bitmap` - `kBitmap` object which defines fill pattern (texture).
 
+**Examples**
+
+Basic brush usage with shapes shown in [[basic filled shapes example|examples#2-basic-filled-shapes]].   
+Gradient brushes shown in [[gradients and gradient brushes example|examples#6-gradients-and-gradient-brushes]].   
+Bitmap brush usage shown in [[bitmaps example|examples#5-bitmaps]].
+
 ## kFont
 ```c++
 class kFont : public impl::kFontBase
@@ -838,6 +857,10 @@ Construct font object with given face name, size and style. Depending on impleme
 `facename` - font face name.   
 `size` - font size in points (1/72 inch).   
 `style` - combination of `kFontStyle` flags.   
+
+**Examples**
+
+Basic font usage shown in [[text and fonts example|examples#3-text-and-fonts]].   
 
 ## kPath
 ```c++
@@ -959,6 +982,10 @@ void Commit()
 ```
 Commit path construction and transfer it to commited state. After commitment path can not be modified and can be used as a source for painting commands.
 
+**Examples**
+
+Basic path usage shown in [[paths example|examples#4-paths]].   
+
 ## kBitmap
 ```c++
 class kBitmap
@@ -1006,6 +1033,10 @@ Update whole or part of image data from external memory source.
 `sourcepitch` - number of bytes between rows in source data.   
 `data` - pointer to raw image data.   
 Source data format should be fully identical to format that was specified when bitmap object was constructed. For `kBitmapFormat::Color32BitAlphaPremultiplied` it should be BGRA premultiplied data, for `kBitmapFormat::Mask8Bit` it should be 8-bit grayscale data. This method does not perform any data format conversion. If `updaterect` is specified it's clipped against bitmap dimensions.
+
+**Examples**
+
+Basic bitmaps usage shown in [[bitmaps example|examples#5-bitmaps]].   
 
 ## kTextService
 ```c++
@@ -1070,6 +1101,10 @@ Measure string of text.
 `bounds` - optional rectangle which receives calculated text bounds.   
 Returns size of measured text with respect to given properties.   
 If `properties` is not passed text is measured as single line text with 0 identation and line breaks ignore.
+
+**Examples**
+
+`kTextService` usage shown in [[text and fonts example|examples#3-text-and-fonts]].   
 
 ## kCanvas
 ```c++
