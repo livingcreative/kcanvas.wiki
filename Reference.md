@@ -982,6 +982,30 @@ private:
     kBitmap& operator=(const kBitmap &source);
 };
 ```
+`kBitmap` is a unique resource object. Bitmap stores color or monochrome image data. Only two formats are supported: 32-bit premultiplied color with alpha channel and 8-bit grayscale images. Grayscale images can be used as a mask for fill and painting operations. Once created bitmap properties can not be changed, only bitmap data can be changed. Bitmap object can be a destination for canvas painting via `kBitmapCanvas` class.
+
+**Methods**
+
+```c++
+kBitmap(size_t width, size_t height, kBitmapFormat format)
+```
+Construct empty bitmap with specified properties.   
+`width` - image width in pixels.   
+`height` - image height in pixels.   
+`format` - image format.
+
+```c++
+void Update(
+    const kRectInt *updaterect, kBitmapFormat sourceformat,
+    size_t sourcepitch, void *data
+)
+```
+Update whole or part of image data from external memory source.    
+`updaterect` - optional rectangle which defines portion of image data for update.   
+`sourceformat` - source data format, should match bitmap object's format.   
+`sourcepitch` - number of bytes between rows in source data.   
+`data` - pointer to raw image data.   
+Source data format should be fully identical to format that was specified when bitmap object was constructed. For `kBitmapFormat::Color32BitAlphaPremultiplied` it should be BGRA premultiplied data, for `kBitmapFormat::Mask8Bit` it should be 8-bit grayscale data. This method does not perform any data format conversion. If `updaterect` is specified it's clipped against bitmap dimensions.
 
 ## kTextService
 ```c++
