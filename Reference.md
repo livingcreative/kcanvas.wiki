@@ -1194,6 +1194,17 @@ private:
     kBitmapCanvas& operator=(const kBitmapCanvas &source);
 };
 ```
+`kBitmapCanvas` directs all painting into specified `kBitmap` object.
+
+**Methods**
+
+```c++
+kBitmapCanvas(const kBitmap &target, const kRectInt *rect)
+```
+Construct instance of canvas object with rendering directed to `kBitmap` object.   
+`target` - bitmap object which will receive painting.   
+`rect` - optional rectangle that defines painting area inside bitmap.   
+If `rect` specified it will be clipped against bitmap dimensions. All painting will be clipped to resulting rectangle. Use it to restrict painting to specific rectangle inside bitmap, rest of the bitmap image data will remain unchaged.
 
 ## kContextCanvas
 ```c++
@@ -1208,3 +1219,14 @@ private:
     kContextCanvas& operator=(const kContextCanvas &source);
 };
 ```
+`kContextCanvas` directs all painting to specific platform dependent context (typically tied to application window). `kContext` has specific meaning to specific implementation (for example, on Windows platform it's equivalent to `HDC`).   
+
+**Methods**
+
+```c++
+kContextCanvas(kContext context, const kRectInt *rect)
+```
+Construct instance of canvas object with rendering directed to specified context.   
+`context` - implementation specific context which will receive painting.   
+`rect` - optional rectangle that defines painting area inside context area.   
+If `rect` specified it will be clipped against context area available for painting (if any). All painting will be clipped to resulting rectangle. Use it to restrict painting to specific rectangle inside context area.
