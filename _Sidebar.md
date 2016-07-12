@@ -1,3 +1,5 @@
+[[Home|home]]   
+
 [[Examples|examples]]   
  1. [[Basic shapes|examples#1-basic-shapes]]   
  2. [[Basic filled shapes|examples#2-basic-filled-shapes]]   
