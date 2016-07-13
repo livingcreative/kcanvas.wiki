@@ -1368,6 +1368,83 @@ Draw shape defined by path with arbitrary transformation applied.
 `transform` - transform which will be applied to path shape while drawing.   
 Transform passed to this function is not the same as applying global transformation. Global transformation affects everything (line width, fill pattern scaling), transform passed here affects only path shape.
 
+Group of bitmap and mask drawing functions presented next. Sample usage of these functions shown in [[bitmaps example|examples#5-bitmaps]].
+
+```c++
+void DrawBitmap(
+    const kBitmap &bitmap, const kPoint &origin,
+    kScalar sourcealpha
+)
+```
+Draw bitmap at specified origin with its original size.   
+`bitmap` - bitmap object to be drawn.  
+`origin` - location of top-left corner of a bitmap.  
+`sourcealpha` - global transparency value for whole bitmap. Modulated with original bitmap's alpha channel.
+
+```c++
+void DrawBitmap(
+    const kBitmap &bitmap, const kPoint &origin, const kPoint &source,
+    const kSize &size, kScalar sourcealpha
+)
+```
+Draw part of a bitmap with original scale.   
+`bitmap` - bitmap object to be drawn.  
+`origin` - destination location of top-left corner of a bitmap part.  
+`source` - source location of top-left corner of a bitmap part.   
+`size` - bitmap part size.   
+`sourcealpha` - global transparency value for whole bitmap. Modulated with original bitmap's alpha channel.
+
+```c++
+void DrawBitmap(
+    const kBitmap &bitmap, const kPoint &origin, const kSize &destsize,
+    const kPoint &source, const kSize &sourcesize, kScalar sourcealpha
+)
+```
+Draw part of a bitmap with rescaling to required size.   
+`bitmap` - bitmap object to be drawn.  
+`origin` - destination location of top-left corner of a bitmap part.  
+`destsize` - resulting size of a bitmap part.   
+`source` - source location of top-left corner of a bitmap part.   
+`sourcesize` - bitmap part size (in original bitmap coordinate space).   
+`sourcealpha` - global transparency value for whole bitmap. Modulated with original bitmap's alpha channel.
+
+```c++
+void DrawMask(const kBitmap &mask, kBrush &brush, const kPoint &origin)
+```
+Fill mask bitmap with specified brush and its original size.   
+`mask` - mask bitmap, should be in `kBitmapFormat::Mask8Bit` format.   
+`brush` - brush object for filling.   
+`origin` - location of top-left corner of a mask.  
+
+```c++
+void DrawMask(
+    const kBitmap &mask, kBrush &brush, const kPoint &origin,
+    const kPoint &source, const kSize &size
+)
+```
+Fill part of mask bitmap with specified brush and its original scale.   
+`mask` - mask bitmap, should be in `kBitmapFormat::Mask8Bit` format.   
+`brush` - brush object for filling.   
+`origin` - destination location of top-left corner of a mask.   
+`source` - source location of top-left corner of a mask part.   
+`size` - mask part size.  
+
+```c++
+void DrawMask(
+    const kBitmap &mask, kBrush &brush, const kPoint &origin, const kSize &destsize,
+    const kPoint &source, const kSize &sourcesize
+)
+```
+Fill part of a mask with specified brush and rescaling to required size.   
+`mask` - mask bitmap, should be in `kBitmapFormat::Mask8Bit` format.   
+`brush` - brush object for filling.   
+`origin` - destination location of top-left corner of a mask part.  
+`destsize` - resulting size of a mask part.   
+`source` - source location of top-left corner of a mask part.   
+`sourcesize` - mask part size (in original mask bitmap coordinate space).   
+
+
+
 ## kBitmapCanvas
 ```c++
 class kBitmapCanvas : public kCanvas
