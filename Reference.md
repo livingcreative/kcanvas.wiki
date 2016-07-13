@@ -1443,7 +1443,35 @@ Fill part of a mask with specified brush and rescaling to required size.
 `source` - source location of top-left corner of a mask part.   
 `sourcesize` - mask part size (in original mask bitmap coordinate space).   
 
+Group of text drawing functions presented next. Example of their usage can be seen in [[text and fonts example|examples#3-text-and-fonts]].
 
+```c++
+void Text(
+    const kPoint &p, const char *text, int count, const kFont &font,
+    const kBrush &brush, kTextOrigin origin
+)
+```
+Draw single line of text at given origin.   
+`p` - text origin.   
+`text` - pointer to text string.   
+`count` - number of bytes in a string, set to -1 if `text` string is null terminated string.   
+`font` - font resource object.   
+`brush` - brush resource object.   
+`origin` - text position relative to origin point.
+
+```c++
+void Text(
+    const kRect &rect, const char *text, int count, const kFont &font,
+    const kBrush &brush, const kTextOutProperties *properties
+)
+```
+Draw single- or multiline text within specified rectangle with optional layout and word wrapping.   
+`rect` - text bounding rectangle.   
+`text` - pointer to text string.   
+`count` - number of bytes in a string, set to -1 if `text` string is null terminated string.   
+`font` - font resource object.   
+`brush` - brush resource object.   
+`properties` - optional text drawing properties structure.
 
 ## kBitmapCanvas
 ```c++
