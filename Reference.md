@@ -1473,6 +1473,55 @@ Draw single- or multiline text within specified rectangle with optional layout a
 `brush` - brush resource object.   
 `properties` - optional text drawing properties structure.
 
+Group of global clipping and masking state manipulation functions presented next. Example for clipping and masking usage can be seen in [[clipping and masking example|examples#8-clipping-and-masking]].
+
+```c++
+void BeginClippedDrawing(
+    const kBitmap &mask, const kTransform &transform,
+    kExtendType xextend, kExtendType yextend
+)
+```
+Begin new masked painting region. Masked region should be ended by corresponding `EndClippedDrawing` call.   
+`mask` - mask bitmap, should be in `kBitmapFormat::Mask8Bit` format.   
+`tranform` - mask bitmap transformation.   
+`xextend` - mask extend along X axis.   
+`yextend` - mask extend along Y axis.
+
+```c++
+void BeginClippedDrawing(const kPath &clip, const kTransform &transform)
+```
+Begin new painting region clipped by `kPath` shape. Clipped region should be ended by corresponding `EndClippedDrawing` call.   
+`clip` - `kPath` object which defines clipping shape.   
+`transform` - clipping shape transformation.
+
+```c++
+void BeginClippedDrawing(const kRect &clip)
+```
+Begin new painting region clipped by rectangle. Clipped region should be ended by corresponding `EndClippedDrawing` call.   
+`clip` - clipping rectangle.   
+
+```c++
+void EndClippedDrawing()
+```
+End previously started clipping or masking region.
+
+Group of global transformation state manipulation functions presented next.
+
+```c++
+void SetTransform(const kTransform &transform)
+```
+Set current transform (at the top of the stack).
+
+```c++
+void PushTransform(const kTransform &transform)
+```
+Push new transform at the top of the stack. Previously set of transforms remains active.
+
+```c++
+void PopTransform()
+```
+Pop last pushed tranform from the stack.
+
 ## kBitmapCanvas
 ```c++
 class kBitmapCanvas : public kCanvas
