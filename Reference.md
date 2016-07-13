@@ -1279,6 +1279,95 @@ Draw multiple bezier line segments connected together.
 `pen` - pen resource object.   
 Minimum allowed point count is 4. First 4 points define first bezier segment, every next 3 points define next bezier segments where previous segment ending point treated as starting point for next segment.
 
+Group of filled shapes drawing functions presented next. Sample usage of these functions is shown in [[basic filled shapes example|examples#2-basic-filled-shapes]]. `kPath` object is a shape definition object, its usage shown in [[paths example|examples#4-paths]].
+
+```c++
+void Rectangle(const kRect &rect, const kPen *pen, const kBrush *brush)
+```
+Draw filled rectangle.   
+`rect` - rectangle to draw.   
+`pen` - optional pen resource object for outline drawing.   
+`brush` - optional brush resource object for filling.
+
+```c++
+void RoundedRectangle(
+    const kRect &rect, const kSize &round,
+    const kPen *pen, const kBrush *brush
+)
+```
+Draw filled rectangle with round corners.   
+`rect` - rectangle to draw.   
+`round` - X and Y radius for corner rounding.   
+`pen` - optional pen resource object for outline drawing.   
+`brush` - optional brush resource object for filling.
+
+```c++
+void Ellipse(const kRect &rect, const kPen *pen, const kBrush *brush)
+```
+Draw filled ellipse.   
+`rect` - ellipse boudning rectangle.   
+`pen` - optional pen resource object for outline drawing.   
+`brush` - optional brush resource object for filling.
+
+```c++
+void Polygon(
+    const kPoint *points, size_t count,
+    const kPen *pen, const kBrush *brush
+)
+```
+Draw filled polygon formed by straight line segments.      
+`points` - pointer to `kPoint` array.   
+`count` - number of points in the `points` array.   
+`pen` - optional pen resource object for outline drawing.   
+`brush` - optional brush resource object for filling.   
+Minimum allowed point count is 3. Last polygon point is always automatically connected to first with a straight line segment. Polygon shape is always closed.
+
+```c++
+void PolygonBezier(
+    const kPoint *points, size_t count,
+    const kPen *pen, const kBrush *brush
+)
+```
+Draw filled polygon formed by bezier line segments.      
+`points` - pointer to `kPoint` array.   
+`count` - number of points in the `points` array.   
+`pen` - optional pen resource object for outline drawing.   
+`brush` - optional brush resource object for filling.   
+Minimum allowed point count is 6. First polygon segment is formed by first 4 points, every next segment is formed by 3 points. Last polygon segment is formed only by 2 points (which are control points), previous segment ending point and very first point become segment boundary points.
+
+```c++
+void DrawPath(const kPath &path, const kPen *pen, const kBrush *brush)
+```
+Draw shape defined by `kPath` object.   
+`path` - path object.   
+`pen` - optional pen resource object for outline drawing.   
+`brush` - optional brush resource object for filling.   
+
+```c++
+void DrawPath(
+    const kPath &path, const kPen *pen, const kBrush *brush,
+    const kPoint &offset
+)
+```
+Draw shape defined by path with offset applied.   
+`path` - path object.   
+`pen` - optional pen resource object for outline drawing.   
+`brush` - optional brush resource object for filling.   
+`offset` - offset for X and Y axes.
+
+```c++
+void DrawPath(
+    const kPath &path, const kPen *pen, const kBrush *brush,
+    const kTransform &transform
+)
+```
+Draw shape defined by path with arbitrary transformation applied.   
+`path` - path object.   
+`pen` - optional pen resource object for outline drawing.   
+`brush` - optional brush resource object for filling.   
+`transform` - transform which will be applied to path shape while drawing.   
+Transform passed to this function is not the same as applying global transformation. Global transformation affects everything (line width, fill pattern scaling), transform passed here affects only path shape.
+
 ## kBitmapCanvas
 ```c++
 class kBitmapCanvas : public kCanvas
