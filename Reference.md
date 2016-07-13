@@ -1215,6 +1215,69 @@ protected:
     ~kCanvas();
 };
 ```
+`kCanvas` class defines general canvas API functionality. Object of this class can not be instantiated directly - use one of specific `kBitmapCanvas` or `kContextCanvas` to construct canvas instance. Anys specific instance of canvas object can be passed around as a `kCanvas` object (by pointer or reference).
+
+**State**
+
+There's some state tied to canvas object: clipping and masking stack and transformation stack. All painting operations are affected by current clipping, masking and transformation state.
+
+**Overview**
+
+There are several groups of functions: line drawing, filled shapes drawing, bitmap and mask drawing, text drawing, clipping and masking control, transformation stack control.
+
+Line drawing functions always take a `kPen` object which defines properties for line drawing. This is mandatory parameter. Filled shapes drawing functions always take `kPen` and `kBrush` objects which define properties for shape outline painting and interior filling. This parameters are both optional and if both of them are `null` nothing will be painted.
+
+**Methods**
+
+Group of line drawing functions presented next. Sample usage of these functions is shown in [[basic shapes example|examples#1-basic-shapes]].
+
+```c++
+void Line(const kPoint &a, const kPoint &b, const kPen &pen)
+```
+Draw straight line.   
+`a` - line starting point.   
+`b` - line ending point.   
+`pen` - pen resource object.
+
+```c++
+void Bezier(
+    const kPoint &p1, const kPoint &p2,
+    const kPoint &p3, const kPoint &p4, const kPen &pen
+)
+```
+Draw cubic bezier line segment.   
+`p1` - line starting point.   
+`p2` - first control point.   
+`p3` - second control point.   
+`p4` - line ending point.   
+`pen` - pen resource object.
+
+```c++
+void Arc(const kRect &rect, kScalar start, kScalar end, const kPen &pen)
+```
+Draw arc segment.   
+`rect` - bounding rect for arc ellipse.   
+`start` - arc starting angle in degrees.   
+`end` - arc ending angle in degrees.   
+`pen` - pen resource object.
+
+```c++
+void PolyLine(const kPoint *points, size_t count, const kPen &pen)
+```
+Draw multiple straight line segments connected together.   
+`points` - pointer to `kPoint` array.   
+`count` - number of points in the `points` array.   
+`pen` - pen resource object.   
+Minimum allowed point count is 2.
+
+```c++
+void PolyBezier(const kPoint *points, size_t count, const kPen &pen)
+```
+Draw multiple bezier line segments connected together.   
+`points` - pointer to `kPoint` array.   
+`count` - number of points in the `points` array.   
+`pen` - pen resource object.   
+Minimum allowed point count is 4. First 4 points define first bezier segment, every next 3 points define next bezier segments where previous segment ending point treated as starting point for next segment.
 
 ## kBitmapCanvas
 ```c++
