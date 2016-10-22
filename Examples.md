@@ -115,7 +115,7 @@ Result:
 
 ## 3. Text and fonts
 
-Canvas able to render and measure text. `kFont` object defines font properties for rendering text: face name, size and style (bold, italic, underline and strikethrough). Text can be painted as single line or with simple layout inside defined rectangle. Different metrics can be queried for whole font or individual glyths. Text outline can be added to path object (this is demonstrated in [[next sample|examples#4-paths]]).
+Canvas able to render and measure text. `kFont` object defines font properties for rendering text: face name, size and style (bold, italic, underline and strikethrough). Text can be painted as single line or with simple layout inside defined rectangle. Different metrics can be queried for whole font or individual glyphs. Text outline can be added to path object (this is demonstrated in [[next sample|examples#4-paths]]).
 ```c++
 const char *text1 = "Text example";
 const char *text2 = "Test\nline\nbreak";
