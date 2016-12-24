@@ -75,9 +75,8 @@ kcanvas API declarations are wrapped into `k_canvas` namespace.
 #include "kcanvas/canvas.h"
 ```
 > You can avoid typing `kcanvas/` for include directive if you add full path
-> (`kcanvas/include/kcanvas`)   
-> to project configuration. However, to avoid possible collisions with other includes this is   
-> not recommended
+> (`kcanvas/include/kcanvas`) to project configuration. However, to avoid
+> possible collisions with other includes this is not recommended
 
 ## Concepts and usage of kcanvas
 
