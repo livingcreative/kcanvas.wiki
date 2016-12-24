@@ -1,9 +1,9 @@
 Welcome to `kcanvas` guide. This guide contains general information about `kcanvas` library,
 how to build it, setup project to use library and overall concepts.
 
-	[[Build instructions|guide#build-instructions]]
-	[[Setting up project to use kcanvas|guide#setting-up-project-to-use-kcanvas]]
-	[[Concepts and usage of kcanvas|guide#concepts-and-usage-of-kcanvas]]
+* [[Build instructions|guide#build-instructions]]
+* [[Setting up project to use kcanvas|guide#setting-up-project-to-use-kcanvas]]
+* [[Concepts and usage of kcanvas|guide#concepts-and-usage-of-kcanvas]]
 
 ## Build instructions
 kcanvas library source comes with CMake project included.

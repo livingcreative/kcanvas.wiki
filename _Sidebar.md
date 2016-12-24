@@ -1,5 +1,10 @@
 [[Home|home]]   
 
+[[Guide|guide]]
+* [[Build instructions|guide#build-instructions]]
+* [[Setting up project to use kcanvas|guide#setting-up-project-to-use-kcanvas]]
+* [[Concepts and usage of kcanvas|guide#concepts-and-usage-of-kcanvas]]
+
 [[Examples|examples]]   
  1. [[Basic shapes|examples#1-basic-shapes]]   
  2. [[Basic filled shapes|examples#2-basic-filled-shapes]]   
