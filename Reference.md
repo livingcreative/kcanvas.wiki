@@ -1215,7 +1215,7 @@ protected:
     ~kCanvas();
 };
 ```
-`kCanvas` class defines general canvas API functionality. Object of this class can not be instantiated directly - use one of specific `kBitmapCanvas` or `kContextCanvas` to construct canvas instance. Anys specific instance of canvas object can be passed around as a `kCanvas` object (by pointer or reference).
+`kCanvas` class defines general canvas API functionality. Object of this class can not be instantiated directly - use one of specific `kBitmapCanvas` or `kContextCanvas` to construct canvas instance. Any specific instance of canvas object can be passed around as a `kCanvas` object (by pointer or reference).
 
 **State**
 
