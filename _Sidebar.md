@@ -2,8 +2,8 @@
 
 [[Guide|guide]]
 * [[Build instructions|guide#build-instructions]]
-* [[Setting up project to use kcanvas|guide#setting-up-project-to-use-kcanvas]]
-* [[Concepts and usage of kcanvas|guide#concepts-and-usage-of-kcanvas]]
+* [[Setting up project|guide#setting-up-project-to-use-kcanvas]]
+* [[Concepts and usage|guide#concepts-and-usage-of-kcanvas]]
 
 [[Examples|examples]]   
  1. [[Basic shapes|examples#1-basic-shapes]]   
