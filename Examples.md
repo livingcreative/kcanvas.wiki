@@ -604,4 +604,4 @@ Result:
 **Reference**
 * [[kPath|public-api-classes#kpath]]
 * [[kBitmap|public-api-classes#kbitmap]]
-* [[kCanvas|public-api-classes#kcanvas]]
+* [[kCanvasClipper|public-api-classes#kcanvasclipper]]
