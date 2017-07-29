@@ -1,5 +1,3 @@
-# Basic data types
-
 ## Primitive types
 
 These types defines most basic types with which API operates. By default most of types are derivatives from `c_util` and `c_geometry` types.
