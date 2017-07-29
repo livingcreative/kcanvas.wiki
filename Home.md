@@ -4,6 +4,10 @@ Welcome to the kcanvas wiki!
 kcanvas API guide, general description, build and project setup instructions.   
 > This page is under construction now, not all content present
 
+## Roadmap
+
+Current state of the project, goals for release versions and future development notes can be found [[here|roadmap]].   
+
 ## Examples
 Check out simple [[examples|examples]] of different canvas features with code snippets and result images.   
 1. [[Basic shapes|examples#1-basic-shapes]]
