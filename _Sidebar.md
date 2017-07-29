@@ -15,10 +15,10 @@
  7. [[Stroke styles and pens|examples#7-stroke-styles-and-pens]]   
  8. [[Clipping and masking|examples#8-clipping-and-masking]]   
 
-[[Basic data types|reference#basic-data-types]]
-* [[Primitive types|reference#primitive-types]]
-* [[Enums and flags|reference#enums-and-flags]]
-* [[Structures|reference#structures]]   
+[[Basic data types|basic-data-types]]
+* [[Primitive types|basic-data-types#primitive-types]]
+* [[Enums and flags|basic-data-types#enums-and-flags]]
+* [[Structures|basic-data-types#structures]]   
 
 [[Public API classes|reference#public-api-classes]]
 * [[kStroke|reference#kstroke]]
