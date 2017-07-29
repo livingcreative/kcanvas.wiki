@@ -621,19 +621,6 @@ public:
         const kBrush &brush, const kTextOutProperties *properties = nullptr
     );
 
-    void BeginClippedDrawing(
-        const kBitmap &mask, const kTransform &transform = kTransform(),
-        kExtendType xextend = kExtendType::Clamp,
-        kExtendType yextend = kExtendType::Clamp
-    );
-
-    void BeginClippedDrawing(
-        const kPath &clip, const kTransform &transform = kTransform()
-    );
-
-    void BeginClippedDrawing(const kRect &clip);
-    void EndClippedDrawing();
-
     void SetTransform(const kTransform &transform);
     void PushTransform(const kTransform &transform);
     void PopTransform();
@@ -650,11 +637,11 @@ protected:
 
 **State**
 
-There's some state tied to canvas object: clipping and masking stack and transformation stack. All painting operations are affected by current clipping, masking and transformation state.
+There's some state tied to canvas object: stack and transformation stack. All painting operations are affected by current  transformation state. There's also implicit state which is controlled by other API classes and from user's point of view it's not reflected as a canvas object's state by itself.
 
 **Overview**
 
-There are several groups of functions: line drawing, filled shapes drawing, bitmap and mask drawing, text drawing, clipping and masking control, transformation stack control.
+There are several groups of functions: line drawing, filled shapes drawing, bitmap and mask drawing, text drawing, transformation stack control.
 
 Line drawing functions always take a `kPen` object which defines properties for line drawing. This is mandatory parameter. Filled shapes drawing functions always take `kPen` and `kBrush` objects which define properties for shape outline painting and interior filling. This parameters are both optional and if both of them are `null` nothing will be painted.
 
@@ -904,38 +891,6 @@ Draw single- or multiline text within specified rectangle with optional layout a
 `brush` - brush resource object.   
 `properties` - optional text drawing properties structure.
 
-Group of global clipping and masking state manipulation functions presented next. Example for clipping and masking usage can be seen in [[clipping and masking example|examples#8-clipping-and-masking]].
-
-```c++
-void BeginClippedDrawing(
-    const kBitmap &mask, const kTransform &transform,
-    kExtendType xextend, kExtendType yextend
-)
-```
-Begin new masked painting region. Masked region should be ended by corresponding `EndClippedDrawing` call.   
-`mask` - mask bitmap, should be in `kBitmapFormat::Mask8Bit` format.   
-`tranform` - mask bitmap transformation.   
-`xextend` - mask extend along X axis.   
-`yextend` - mask extend along Y axis.
-
-```c++
-void BeginClippedDrawing(const kPath &clip, const kTransform &transform)
-```
-Begin new painting region clipped by `kPath` shape. Clipped region should be ended by corresponding `EndClippedDrawing` call.   
-`clip` - `kPath` object which defines clipping shape.   
-`transform` - clipping shape transformation.
-
-```c++
-void BeginClippedDrawing(const kRect &clip)
-```
-Begin new painting region clipped by rectangle. Clipped region should be ended by corresponding `EndClippedDrawing` call.   
-`clip` - clipping rectangle.   
-
-```c++
-void EndClippedDrawing()
-```
-End previously started clipping or masking region.
-
 Group of global transformation state manipulation functions presented next.
 
 ```c++
@@ -952,6 +907,63 @@ Push new transform at the top of the stack. Previously set of transforms remains
 void PopTransform()
 ```
 Pop last pushed tranform from the stack.
+
+## kCanvasClipper
+```c++
+class kCanvasClipper
+{
+public:
+    kCanvasClipper(
+        kCanvas &canvas, const kBitmap &mask,
+        const kTransform &transform = kTransform(),
+        kExtendType xextend = kExtendType::Clamp,
+        kExtendType yextend = kExtendType::Clamp
+    );
+    kCanvasClipper(kCanvas &canvas, const kPath &clip, const kTransform &transform = kTransform());
+    kCanvasClipper(kCanvas &canvas, const kRect &clip);
+    ~kCanvasClipper();
+
+private:
+    kCanvasClipper(const kCanvasClipper &source);
+    kCanvasClipper& operator=(const kCanvasClipper &source);
+};
+```
+This helper class explicitly controls clipping and masking state of canvas object. Example for clipping and masking usage can be seen in [[clipping and masking example|examples#8-clipping-and-masking]].
+
+**Methods**
+
+```c++
+void kCanvasClipper(
+    kCanvas &canvas, const kBitmap &mask, const kTransform &transform,
+    kExtendType xextend, kExtendType yextend
+)
+```
+Construct new clipper object wich will restrict painting by provided mask. Clipping state restored back when clipper object gets destructed.   
+`canvas` - canvas object for which this clipping operation is applied.   
+`mask` - mask bitmap, should be in `kBitmapFormat::Mask8Bit` format.   
+`tranform` - mask bitmap transformation.   
+`xextend` - mask extend along X axis.   
+`yextend` - mask extend along Y axis.
+
+```c++
+void kCanvasClipper(kCanvas &canvas, const kPath &clip, const kTransform &transform)
+```
+Construct new clipper object which will restrict painting by provided `kPath` shape. Clipping state restored back when clipper object gets destructed.   
+`canvas` - canvas object for which this clipping operation is applied.   
+`clip` - `kPath` object which defines clipping shape.   
+`transform` - clipping shape transformation.
+
+```c++
+void kCanvasClipper(kCanvas &canvas, const kRect &clip)
+```
+Construct new clipper object which will restrict painting by provided rectangle. Clipping state restored back when clipper object gets destructed.   
+`canvas` - canvas object for which this clipping operation is applied.   
+`clip` - clipping rectangle.   
+
+```c++
+void ~kCanvasClipper()
+```
+Destroys clipper object and restores clipping state.
 
 ## kBitmapCanvas
 ```c++
