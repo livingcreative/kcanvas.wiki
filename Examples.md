@@ -60,8 +60,8 @@ Result:
 [Basic shapes example source](https://github.com/livingcreative/kcanvas/blob/master/examples/01basicshapes.cpp)   
    
 **Reference**
-* [[kPen|Reference#kpen]]
-* [[kCanvas|Reference#kcanvas]]
+* [[kPen|public-api-classes#kpen]]
+* [[kCanvas|public-api-classes#kcanvas]]
 
 ## 2. Basic filled shapes
 
@@ -109,9 +109,9 @@ Result:
 [Basic filled shapes example source](https://github.com/livingcreative/kcanvas/blob/master/examples/02basicfilledshapes.cpp)   
    
 **Reference**
-* [[kPen|Reference#kpen]]
-* [[kBrush|Reference#kbrush]]
-* [[kCanvas|Reference#kcanvas]]
+* [[kPen|public-api-classes#kpen]]
+* [[kBrush|public-api-classes#kbrush]]
+* [[kCanvas|public-api-classes#kcanvas]]
 
 ## 3. Text and fonts
 
@@ -182,9 +182,9 @@ Result:
 [Text and fonts example source](https://github.com/livingcreative/kcanvas/blob/master/examples/03textandfonts.cpp)   
    
 **Reference**
-* [[kFont|Reference#kfont]]
-* [[kBrush|Reference#kbrush]]
-* [[kCanvas|Reference#kcanvas]]
+* [[kFont|public-api-classes#kfont]]
+* [[kBrush|public-api-classes#kbrush]]
+* [[kCanvas|public-api-classes#kcanvas]]
 
 ## 4. Paths
 When simple shapes aren't enough path object can be used to construct any shape. Paths represented by `kPath` objects. This example shows how to use path object to construct complex shape and then paint it on canvas. Path object only defines shape and doesn't define any other properties (such as stroke or fill properties).
@@ -251,10 +251,10 @@ Result:
 [Paths example source](https://github.com/livingcreative/kcanvas/blob/master/examples/04paths.cpp)   
    
 **Reference**
-* [[kPath|Reference#kpath]]
-* [[kPen|Reference#kpen]]
-* [[kBrush|Reference#kbrush]]
-* [[kCanvas|Reference#kcanvas]]
+* [[kPath|public-api-classes#kpath]]
+* [[kPen|public-api-classes#kpen]]
+* [[kBrush|public-api-classes#kbrush]]
+* [[kCanvas|public-api-classes#kcanvas]]
 
 ## 5. Bitmaps
 
@@ -319,9 +319,9 @@ Result:
 [Bitmaps example source](https://github.com/livingcreative/kcanvas/blob/master/examples/05bitmaps.cpp)   
    
 **Reference**
-* [[kBitmap|Reference#kbitmap]]
-* [[kBrush|Reference#kbrush]]
-* [[kCanvas|Reference#kcanvas]]
+* [[kBitmap|public-api-classes#kbitmap]]
+* [[kBrush|public-api-classes#kbrush]]
+* [[kCanvas|public-api-classes#kcanvas]]
 
 ## 6. Gradients and gradient brushes
 
@@ -379,11 +379,11 @@ Result:
 [Gradients example source](https://github.com/livingcreative/kcanvas/blob/master/examples/06gradients.cpp)   
    
 **Reference**
-* [[kGradient|Reference#kgradient]]
-* [[kBrush|Reference#kbrush]]
-* [[kPen|Reference#kpen]]
-* [[kFont|Reference#kfont]]
-* [[kCanvas|Reference#kcanvas]]
+* [[kGradient|public-api-classes#kgradient]]
+* [[kBrush|public-api-classes#kbrush]]
+* [[kPen|public-api-classes#kpen]]
+* [[kFont|public-api-classes#kfont]]
+* [[kCanvas|public-api-classes#kcanvas]]
 
 ## 7. Stroke styles and pens
 
@@ -536,9 +536,9 @@ Result:
 [Stroke styles example source](https://github.com/livingcreative/kcanvas/blob/master/examples/07strokestyles.cpp)   
    
 **Reference**
-* [[kStroke|Reference#kstroke]]
-* [[kPen|Reference#kpen]]
-* [[kCanvas|Reference#kcanvas]]
+* [[kStroke|public-api-classes#kstroke]]
+* [[kPen|public-api-classes#kpen]]
+* [[kCanvas|public-api-classes#kcanvas]]
 
 ## 8. Clipping and masking
 
@@ -602,6 +602,6 @@ Result:
 [Clipping and masking example source](https://github.com/livingcreative/kcanvas/blob/master/examples/08clippingandmasking.cpp)   
    
 **Reference**
-* [[kPath|Reference#kpath]]
-* [[kBitmap|Reference#kbitmap]]
-* [[kCanvas|Reference#kcanvas]]
+* [[kPath|public-api-classes#kpath]]
+* [[kBitmap|public-api-classes#kbitmap]]
+* [[kCanvas|public-api-classes#kcanvas]]
