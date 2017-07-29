@@ -919,7 +919,10 @@ public:
         kExtendType xextend = kExtendType::Clamp,
         kExtendType yextend = kExtendType::Clamp
     );
-    kCanvasClipper(kCanvas &canvas, const kPath &clip, const kTransform &transform = kTransform());
+    kCanvasClipper(
+        kCanvas &canvas, const kPath &clip,
+        const kTransform &transform = kTransform()
+    );
     kCanvasClipper(kCanvas &canvas, const kRect &clip);
     ~kCanvasClipper();
 
