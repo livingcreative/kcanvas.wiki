@@ -969,7 +969,10 @@ Adds multiple cubic bezier line segments connected together starting at current 
 `count` - number of points in `points` array, should be multiple of 3.
 
 ```c++
-Constructor& Constructor::Text(const char *text, int count, const kFont &font, kTextOrigin origin)
+Constructor& Constructor::Text(
+    const char *text, int count, const kFont &font,
+    kTextOrigin origin
+)
 ```
 Adds text shape to a path originating at current position. This command starts new shape without closing any previously defined shape. This is a shape definition method.   
 `text` - pointer to character string.   
