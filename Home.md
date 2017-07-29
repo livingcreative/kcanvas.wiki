@@ -37,6 +37,7 @@ These are main API classes which form kcanvas API itself.
 * [[kBitmap|public-api-classes#kbitmap]]
 * [[kTextService|public-api-classes#ktextservice]]
 * [[kCanvas|public-api-classes#kcanvas]]
+* [[kCanvasClipper|public-api-classes#kcanvasclipper]]
 * [[kBitmapCanvas|public-api-classes#kbitmapcanvas]]
 * [[kContextCanvas|public-api-classes#kcontextcanvas]]
 
