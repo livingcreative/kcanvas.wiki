@@ -4,8 +4,16 @@ Welcome to the kcanvas wiki!
 kcanvas API guide, general description, build and project setup instructions.   
 > This page is under construction now, not all content present
 
-**[[Examples|examples]]**  
-Examples of different canvas features with code snippets and result images.
+**Examples**  
+Check out simple [[examples|examples]] of different canvas features with code snippets and result images.   
+1. [[Basic shapes|examples#1-basic-shapes]]
+1. [[Basic filled shapes|examples#2-basic-filled-shapes]]
+1. [[Text and fonts|examples#3-text-and-fonts]]
+1. [[Paths|examples#4-paths]]
+1. [[Bitmaps|examples#5-bitmaps]]
+1. [[Gradients and gradient brushes|examples#6-gradients-and-gradient-brushes]]
+1. [[Stroke styles and pens|examples#7-stroke-styles-and-pens]]
+1. [[Clipping and masking|examples#8-clipping-and-masking]]
 
 **Reference**  
 Here are links to pages and descriptions for every API type, class and other stuff.
