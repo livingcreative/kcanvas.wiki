@@ -931,7 +931,7 @@ private:
     kCanvasClipper& operator=(const kCanvasClipper &source);
 };
 ```
-This helper class explicitly controls clipping and masking state of canvas object. Example for clipping and masking usage can be seen in [[clipping and masking example|examples#8-clipping-and-masking]].
+This helper class explicitly controls clipping and masking state of canvas object.   
 
 **Methods**
 
@@ -967,6 +967,10 @@ Construct new clipper object which will restrict painting by provided rectangle.
 void ~kCanvasClipper()
 ```
 Destroys clipper object and restores clipping state.
+
+**Examples**
+
+Example for clipping and masking usage can be seen in [[clipping and masking example|examples#8-clipping-and-masking]].   
 
 ## kBitmapCanvas
 ```c++
