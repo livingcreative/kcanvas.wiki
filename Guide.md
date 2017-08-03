@@ -85,13 +85,13 @@ kcanvas API declarations are wrapped into `k_canvas` namespace.
 > This section will describe kcanvas API concepts in general.   
 > Content will be added soon
 
+Canvas API concept diagram:   
+![Concept](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/concept.png)   
+
 ### Canvas concept
 
 > This section will describe canvas concept.   
 > Content will be added soon
-
-Canvas API concept diagram:   
-![Concept](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/concept.png)   
 
 ### Lines and shapes
 
