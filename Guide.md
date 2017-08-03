@@ -88,7 +88,8 @@ kcanvas API declarations are wrapped into `k_canvas` namespace.
 ### Canvas concept
 
 > This section will describe canvas concept.   
-> Content will be added soon   
+> Content will be added soon
+
 Canvas API concept diagram:   
 ![Concept](https://raw.githubusercontent.com/wiki/livingcreative/kcanvas/images/concept.png)   
 
