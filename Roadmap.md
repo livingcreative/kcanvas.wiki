@@ -2,7 +2,7 @@ Here's general roadmap for kcanvas project development and ongoing feature set, 
 
 ## Current state
 
-Currently project is in alpha state. Some APIs are still under development and probably will be changed. Upon compete version 1 API design the project will move on to beta version. After all beta version bug fixing it will become first release. API must be locked before any beta release, so project can be used in any ongoing development.
+Currently project is in alpha state. Some APIs are still under development and probably will be changed. Upon complete version 1 API design the project will move on to beta version. After all beta version bug fixing it will become first release. API must be locked before any beta release, so project can be used in any ongoing development.
 
 ## Goals for version 1
 
@@ -32,7 +32,7 @@ Consider following features for implementation:
 ## New features and enchancements for general API
 
 Consider following features for implementation:   
-* Introduce units (currently only device dependent pixels are support as a default unit)   
+* Introduce units (currently only device dependent pixels are supported as a default unit)   
 * Pixel perfect rendering modes   
 * Support for sRGB/RGB color spaces (source bitmaps and rendering)   
 * Effects (layer-based effects for group of rendering commands: color manipulations, blur and other filters, shadow)   
